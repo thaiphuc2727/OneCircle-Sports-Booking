@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sân | One Circle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fields-page">
+
+    <!-- HEADER -->
+    <header class="fields-header">
+        <div class="fields-header-inner">
+
+            <a href="trangchu.html" class="fields-logo">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <nav class="fields-nav">
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html" class="active">Danh sách sân</a>
+                <a href="banggia.html">Bảng giá</a>
+                <a href="lienhe.html">Liên hệ</a>
+            </nav>
+
+            <a href="dangnhap.html" class="fields-login">
+                Đăng nhập
+            </a>
+
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="fields-hero">
+
+        <div class="fields-hero-inner">
+
+            <span class="fields-tag">
+                ONE CIRCLE CAM RANH
+            </span>
+
+            <h1>Tìm sân phù hợp với bạn</h1>
+
+            <p>
+                Khám phá các sân thể thao chất lượng,
+                lựa chọn khung giờ yêu thích và đặt sân dễ dàng.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- NOI DUNG CHINH -->
+    <main class="fields-main">
+
+        <!-- TIEU DE -->
+        <div class="fields-section-heading">
+            <div>
+                <span>KHÁM PHÁ SÂN THỂ THAO</span>
+                <h2>Danh sách sân</h2>
+                <p>Tìm kiếm và lựa chọn sân chơi yêu thích.</p>
+            </div>
+
+            <div class="fields-result-count">
+                Hiển thị <strong id="resultCount">0</strong> sân
+            </div>
+        </div>
+
+        <!-- BO LOC -->
+        <div class="fields-filters">
+
+            <!-- TIM KIEM -->
+            <div class="fields-search">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Tìm theo tên sân hoặc địa điểm..."
+                >
+            </div>
+
+            <!-- MON THE THAO -->
+            <select id="sportFilter">
+                <option value="all">Tất cả môn thể thao</option>
+                <option value="caulong">Cầu lông</option>
+                <option value="bongro">Bóng rổ</option>
+                <option value="dabanh">Đá bóng</option>
+            </select>
+
+            <!-- GIA -->
+            <select id="priceFilter">
+                <option value="all">Tất cả mức giá</option>
+                <option value="100000">Dưới hoặc bằng 100.000đ</option>
+                <option value="150000">Dưới hoặc bằng 150.000đ</option>
+                <option value="200000">Dưới hoặc bằng 200.000đ</option>
+            </select>
+
+            <!-- SAP XEP -->
+            <select id="sortFilter">
+                <option value="default">Sắp xếp mặc định</option>
+                <option value="priceAsc">Giá thấp đến cao</option>
+                <option value="priceDesc">Giá cao đến thấp</option>
+                <option value="nameAsc">Tên A đến Z</option>
+            </select>
+
+        </div>
+
+        <!-- DANH SACH SAN -->
+        <div id="fieldsGrid" class="fields-grid"></div>
+
+        <!-- KHONG CO KET QUA -->
+        <div id="fieldsEmpty" class="fields-empty" hidden>
+            <div>🔎</div>
+            <h3>Không tìm thấy sân phù hợp</h3>
+            <p>Hãy thử thay đổi từ khóa hoặc bộ lọc.</p>
+            <button type="button" id="resetFilters">
+                Xóa bộ lọc
+            </button>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fields-footer">
+        <div class="fields-footer-inner">
+
+            <div>
+                <h3>● ONE CIRCLE</h3>
+                <p>
+                    Kết nối đam mê thể thao.<br>
+                    Đặt sân dễ dàng tại Cam Ranh.
+                </p>
+            </div>
+
+            <div>
+                <h4>Liên kết</h4>
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html">Danh sách sân</a>
+                <a href="banggia.html">Bảng giá</a>
+            </div>
+
+            <div>
+                <h4>Hỗ trợ</h4>
+                <a href="lienhe.html">Liên hệ</a>
+                <a href="dangnhap.html">Đăng nhập</a>
+                <a href="dangky.html">Đăng ký</a>
+            </div>
+
+        </div>
+
+        <div class="fields-footer-bottom">
+            © 2026 One Circle. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // =====================================
+        // 1. DU LIEU SAN MAU
+        // =====================================
+
+        const fields = [
+            {
+                id: 1,
+                name: "Sân cầu lông One Circle 01",
+                sport: "caulong",
+                sportName: "Cầu lông",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 70000,
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=85",
+                badge: "Phổ biến"
+            },
+            {
+                id: 2,
+                name: "Sân cầu lông One Circle 02",
+                sport: "caulong",
+                sportName: "Cầu lông",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 80000,
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=85",
+                badge: "Sân mới"
+            },
+            {
+                id: 3,
+                name: "Sân bóng rổ One Circle 03",
+                sport: "caulong",
+                sportName: "Cầu lông",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 90000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85",
+                badge: "Nổi bật"
+            },
+            {
+                id: 4,
+                name: "Sân bóng rổ One Circle 03",
+                sport: "bongro",
+                sportName: "Bóng rổ",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 100000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85",
+                badge: "Nổi bật"
+            },
+            {
+                id: 5,
+                name: "Sân bóng rổ One Circle 02",
+                sport: "bongro",
+                sportName: "Bóng rổ",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 120000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85",
+                badge: ""
+            },
+            {
+                id: 6,
+                name: "Sân bóng rổ One Circle 03",
+                sport: "bongro",
+                sportName: "Bóng rổ",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 160000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85",
+                badge: "Nổi bật"
+            },
+            {
+                id: 7,
+                name: "Sân bóng đá One Circle 01",
+                sport: "dabanh",
+                sportName: "Đá bóng",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 180000,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85",
+                badge: "Đặt nhiều"
+            },
+            {
+                id: 8,
+                name: "Sân bóng đá One Circle 02",
+                sport: "dabanh",
+                sportName: "Đá bóng",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 200000,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85",
+                badge: ""
+            },
+            {
+                id: 9,
+                name: "Sân bóng đá One Circle 03",
+                sport: "dabanh",
+                sportName: "Đá bóng",
+                location: "Cam Ranh, Khánh Hòa",
+                price: 220000,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85",
+                badge: ""
+            }
+        ];
+
+        // =====================================
+        // 2. LAY CAC PHAN TU HTML
+        // =====================================
+
+        const fieldsGrid = document.getElementById("fieldsGrid");
+        const fieldsEmpty = document.getElementById("fieldsEmpty");
+        const resultCount = document.getElementById("resultCount");
+
+        const searchInput = document.getElementById("searchInput");
+        const sportFilter = document.getElementById("sportFilter");
+        const priceFilter = document.getElementById("priceFilter");
+        const sortFilter = document.getElementById("sortFilter");
+        const resetFilters = document.getElementById("resetFilters");
+
+        // =====================================
+        // 3. DINH DANG TIEN
+        // =====================================
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat("vi-VN").format(amount) + "đ";
+        }
+
+        // =====================================
+        // 4. HIEN THI DANH SACH SAN
+        // =====================================
+
+        function renderFields(data) {
+
+            fieldsGrid.innerHTML = "";
+
+            resultCount.textContent = data.length;
+
+            fieldsEmpty.hidden = data.length !== 0;
+
+            data.forEach(function(field) {
+
+                const card = document.createElement("article");
+                card.className = "fields-card";
+
+                const badgeHTML = field.badge
+                    ? `<span class="fields-card-badge">${field.badge}</span>`
+                    : "";
+
+                card.innerHTML = `
+                    <div class="fields-card-image">
+                        <img
+                            src="${field.image}"
+                            alt="${field.name}"
+                            loading="lazy"
+                        >
+                        ${badgeHTML}
+                    </div>
+
+                    <div class="fields-card-body">
+
+                        <span class="fields-card-sport">
+                            ${field.sportName}
+                        </span>
+
+                        <h3>${field.name}</h3>
+
+                        <p class="fields-card-location">
+                            📍 ${field.location}
+                        </p>
+
+                        <div class="fields-card-info">
+                            <span>✓ Sân thể thao</span>
+                            <span>✓ Đặt lịch dễ dàng</span>
+                        </div>
+
+                        <div class="fields-card-bottom">
+
+                            <div class="fields-card-price">
+                                <strong>${formatMoney(field.price)}</strong>
+                                <span>/ giờ</span>
+                            </div>
+
+                            <a
+                                href="datsan.html?san=${field.id}&mon=${field.sport}"
+                                class="fields-book-btn"
+                            >
+                                Đặt sân →
+                            </a>
+
+                        </div>
+
+                    </div>
+                `;
+
+                fieldsGrid.appendChild(card);
+            });
+        }
+
+        // =====================================
+        // 5. TIM KIEM, LOC, SAP XEP
+        // =====================================
+
+        function applyFilters() {
+
+            const keyword = searchInput.value.trim().toLowerCase();
+            const sport = sportFilter.value;
+            const price = priceFilter.value;
+            const sort = sortFilter.value;
+
+            let filtered = fields.filter(function(field) {
+
+                const matchSearch =
+                    field.name.toLowerCase().includes(keyword) ||
+                    field.location.toLowerCase().includes(keyword);
+
+                const matchSport =
+                    sport === "all" || field.sport === sport;
+
+                const matchPrice =
+                    price === "all" || field.price <= Number(price);
+
+                return matchSearch && matchSport && matchPrice;
+            });
+
+            if (sort === "priceAsc") {
+                filtered.sort((a, b) => a.price - b.price);
+            }
+
+            if (sort === "priceDesc") {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            if (sort === "nameAsc") {
+                filtered.sort((a, b) =>
+                    a.name.localeCompare(b.name, "vi")
+                );
+            }
+
+            renderFields(filtered);
+        }
+
+        // =====================================
+        // 6. SU KIEN BO LOC
+        // =====================================
+
+        searchInput.addEventListener("input", applyFilters);
+        sportFilter.addEventListener("change", applyFilters);
+        priceFilter.addEventListener("change", applyFilters);
+        sortFilter.addEventListener("change", applyFilters);
+
+        resetFilters.addEventListener("click", function() {
+
+            searchInput.value = "";
+            sportFilter.value = "all";
+            priceFilter.value = "all";
+            sortFilter.value = "default";
+
+            applyFilters();
+        });
+
+        // =====================================
+        // 7. NHAN MON TU TRANG CHU
+        // =====================================
+
+        const params = new URLSearchParams(window.location.search);
+
+        const selectedSport = params.get("mon");
+        const selectedKeyword = params.get("q");
+
+        if (["caulong", "bongro", "dabanh"].includes(selectedSport)) {
+            sportFilter.value = selectedSport;
+        }
+
+        if (selectedKeyword) {
+            searchInput.value = selectedKeyword;
+        }
+
+        // HIEN THI LAN DAU
+        applyFilters();
+
+    </script>
+
+</body>
+</html>

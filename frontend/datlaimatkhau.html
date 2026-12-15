@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Đặt lại mật khẩu | One Circle</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="oc-forgot">
+
+    <div class="forgot-container">
+
+        <a class="forgot-brand" href="trangchu.html">
+            <span></span>
+            ONE CIRCLE
+        </a>
+
+        <div class="forgot-icon">
+            🔑
+        </div>
+
+        <h1>Đặt lại mật khẩu</h1>
+
+        <p class="forgot-description">
+            Tạo mật khẩu mới để tiếp tục sử dụng
+            tài khoản One Circle.
+        </p>
+
+        <form id="resetForm">
+
+            <label for="password">
+                Mật khẩu mới
+            </label>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Ít nhất 8 ký tự"
+                   autocomplete="new-password"
+                   minlength="8"
+                   required>
+
+            <label for="confirmPassword">
+                Xác nhận mật khẩu
+            </label>
+
+            <input type="password"
+                   id="confirmPassword"
+                   placeholder="Nhập lại mật khẩu"
+                   autocomplete="new-password"
+                   required>
+
+            <label class="forgot-show">
+
+                <input type="checkbox"
+                       id="showPassword">
+
+                Hiển thị mật khẩu
+
+            </label>
+
+            <div id="message"
+                 class="forgot-message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <button type="submit" id="submitButton">
+                Đặt lại mật khẩu →
+            </button>
+
+        </form>
+
+        <a class="forgot-back" href="dangnhap.html">
+            ← Quay lại đăng nhập
+        </a>
+
+        <div class="forgot-footer">
+            © 2026 One Circle
+        </div>
+
+    </div>
+
+    <script src="api.js"></script>
+
+    <script>
+
+        const token = new URLSearchParams(
+            window.location.search
+        ).get("token");
+
+        const form =
+            document.getElementById("resetForm");
+
+        const button =
+            document.getElementById("submitButton");
+
+        const message =
+            document.getElementById("message");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const confirmInput =
+            document.getElementById("confirmPassword");
+
+        function showMessage(text, success) {
+
+            message.hidden = false;
+
+            message.className =
+                "forgot-message "
+                + (success ? "success" : "error");
+
+            message.textContent = text;
+
+        }
+
+        if (!token || !/^[a-f0-9]{64}$/.test(token)) {
+
+            showMessage(
+                "Liên kết khôi phục không hợp lệ.",
+                false
+            );
+
+            button.disabled = true;
+
+        }
+
+        document.getElementById("showPassword")
+            .addEventListener("change", function() {
+
+                const type =
+                    this.checked ? "text" : "password";
+
+                passwordInput.type = type;
+
+                confirmInput.type = type;
+
+            });
+
+        form.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const password = passwordInput.value;
+
+            const confirmPassword = confirmInput.value;
+
+            if (
+                password.length < 8 ||
+                new TextEncoder().encode(password).length > 72
+            ) {
+
+                showMessage(
+                    "Mật khẩu phải có ít nhất 8 ký tự và không quá 72 byte.",
+                    false
+                );
+
+                return;
+
+            }
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Mật khẩu xác nhận không khớp.",
+                    false
+                );
+
+                return;
+
+            }
+
+            button.disabled = true;
+
+            button.textContent = "Đang xử lý...";
+
+            try {
+
+                await api(
+                    "/reset-password",
+                    "POST",
+                    {
+                        token,
+                        password
+                    }
+                );
+
+                showMessage(
+                    "Đặt lại mật khẩu thành công!",
+                    true
+                );
+
+                setTimeout(() => {
+
+                    window.location.replace(
+                        "dangnhap.html"
+                    );
+
+                }, 1500);
+
+            } catch (error) {
+
+                showMessage(error.message, false);
+
+                button.disabled = false;
+
+                button.textContent =
+                    "Đặt lại mật khẩu →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

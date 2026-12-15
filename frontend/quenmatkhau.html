@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quên mật khẩu | One Circle</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="oc-forgot">
+
+    <div class="forgot-container">
+
+        <a class="forgot-brand" href="trangchu.html">
+            <span></span>
+            ONE CIRCLE
+        </a>
+
+        <div class="forgot-icon">
+            🔐
+        </div>
+
+        <h1>Quên mật khẩu?</h1>
+
+        <p class="forgot-description">
+            Đừng lo lắng! Nhập email đã đăng ký để
+            nhận liên kết khôi phục mật khẩu.
+        </p>
+
+        <form id="forgotForm">
+
+            <label for="email">
+                Địa chỉ email
+            </label>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Nhập địa chỉ email"
+                   autocomplete="email"
+                   required>
+
+            <div id="message"
+                 class="forgot-message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <button type="submit" id="submitButton">
+                Tiếp tục →
+            </button>
+
+        </form>
+
+        <a class="forgot-back" href="dangnhap.html">
+            ← Quay lại đăng nhập
+        </a>
+
+        <div class="forgot-footer">
+            © 2026 One Circle
+        </div>
+
+    </div>
+
+    <script src="api.js"></script>
+
+    <script>
+
+        const form =
+            document.getElementById("forgotForm");
+
+        const button =
+            document.getElementById("submitButton");
+
+        const message =
+            document.getElementById("message");
+
+        form.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const email =
+                document.getElementById("email")
+                .value.trim();
+
+            button.disabled = true;
+
+            button.textContent = "Đang xử lý...";
+
+            message.hidden = true;
+
+            try {
+
+                const data = await api(
+                    "/forgot-password",
+                    "POST",
+                    { email }
+                );
+
+                message.hidden = false;
+
+                message.className =
+                    "forgot-message success";
+
+                message.textContent = data.message;
+
+            } catch (error) {
+
+                message.hidden = false;
+
+                message.className =
+                    "forgot-message error";
+
+                message.textContent = error.message;
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent = "Tiếp tục →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

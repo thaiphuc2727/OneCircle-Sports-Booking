@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quản trị hệ thống | One Circle</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="oc-admin">
+
+    <!-- MENU BEN TRAI -->
+
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            <h2>● ONE CIRCLE</h2>
+            <p>ADMIN MANAGEMENT</p>
+        </div>
+
+        <div class="admin-menu-title">
+            QUẢN LÝ HỆ THỐNG
+        </div>
+
+        <nav class="admin-menu">
+
+            <button data-page="home"
+                    class="active"
+                    onclick="showPage('home', this)">
+                <i class="fa-solid fa-house"></i>
+                Tổng quan
+            </button>
+
+            <button data-page="fields"
+                    data-admin
+                    onclick="showPage('fields', this)">
+                <i class="fa-solid fa-futbol"></i>
+                Quản lý sân
+            </button>
+
+            <button data-page="sports"
+                    data-admin
+                    onclick="showPage('sports', this)">
+                <i class="fa-solid fa-layer-group"></i>
+                Quản lý loại sân
+            </button>
+
+            <button data-page="orders"
+                    onclick="showPage('orders', this)">
+                <i class="fa-solid fa-calendar-days"></i>
+                Quản lý đơn đặt sân
+            </button>
+
+            <button data-page="payments"
+                    onclick="showPage('payments', this)">
+                <i class="fa-solid fa-wallet"></i>
+                Quản lý thanh toán
+            </button>
+
+            <button data-page="users"
+                    data-admin
+                    onclick="showPage('users', this)">
+                <i class="fa-solid fa-users"></i>
+                Quản lý người dùng
+            </button>
+
+        </nav>
+
+        <div class="admin-menu-title">
+            TÀI KHOẢN
+        </div>
+
+        <nav class="admin-menu">
+
+            <a href="taikhoan.html">
+                <i class="fa-solid fa-user"></i>
+                Tài khoản
+            </a>
+
+            <a href="trangchu.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                Về trang chủ
+            </a>
+
+            <button onclick="logoutAdmin()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Đăng xuất
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <!-- NOI DUNG BEN PHAI -->
+
+    <div class="admin-wrapper">
+
+        <header class="admin-header">
+
+            <div>
+                <h3>Hệ thống quản lý sân thể thao</h3>
+                <p>One Circle - Cam Ranh</p>
+            </div>
+
+            <div class="admin-user">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                <div>
+                    <strong id="adminName">
+                        Đang tải...
+                    </strong>
+
+                    <small id="adminRole"></small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <main id="adminContent"
+              class="admin-content">
+
+            <h1>Đang tải hệ thống...</h1>
+
+        </main>
+
+        <footer class="admin-footer">
+            © 2026 One Circle Management System
+        </footer>
+
+    </div>
+
+    <!-- KET NOI BACKEND -->
+
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="manage.js"></script>
+
+    <script>
+
+        let currentAdmin = null;
+        let loadingPage = false;
+
+        const content =
+            document.getElementById("adminContent");
+
+        const pageTitles = {
+
+            home: "Tổng quan hệ thống",
+
+            fields: "Quản lý sân thể thao",
+
+            sports: "Quản lý loại sân",
+
+            orders: "Quản lý đơn đặt sân",
+
+            payments: "Quản lý thanh toán",
+
+            users: "Quản lý người dùng"
+
+        };
+
+        const adminPages = [
+            "fields",
+            "sports",
+            "users"
+        ];
+
+        // ==========================================
+        // KIEM TRA DANG NHAP VA PHAN QUYEN
+        // ==========================================
+
+        async function initAdmin() {
+
+            try {
+
+                currentAdmin = await checkAuth([
+                    "admin",
+                    "staff"
+                ]);
+
+                if (!currentAdmin) {
+
+                    content.textContent =
+                        "Không thể xác thực tài khoản.";
+
+                    return;
+
+                }
+
+                document.getElementById(
+                    "adminName"
+                ).textContent = currentAdmin.fullName;
+
+                document.getElementById(
+                    "adminRole"
+                ).textContent =
+                    currentAdmin.role === "admin"
+                        ? "Quản trị viên"
+                        : "Nhân viên";
+
+                if (currentAdmin.role !== "admin") {
+
+                    document.querySelectorAll(
+                        "[data-admin]"
+                    ).forEach(item => {
+
+                        item.hidden = true;
+                        item.style.display = "none";
+
+                    });
+
+                }
+
+                const savedPage =
+                    sessionStorage.getItem("ocAdminPage");
+
+                const allowed =
+                    currentAdmin.role === "admin" ||
+                    !adminPages.includes(savedPage);
+
+                const page =
+                    allowed &&
+                    Object.hasOwn(pageTitles, savedPage)
+                        ? savedPage
+                        : "home";
+
+                await showPage(page);
+
+            } catch (error) {
+
+                console.error(error);
+
+                content.textContent = error.message;
+
+            }
+
+        }
+
+        // ==========================================
+        // CHUYEN DOI TRANG QUAN LY
+        // ==========================================
+
+        async function showPage(page, button) {
+
+            if (!currentAdmin || loadingPage) return;
+
+            if (!Object.hasOwn(pageTitles, page)) return;
+
+            if (
+                adminPages.includes(page) &&
+                currentAdmin.role !== "admin"
+            ) {
+
+                alert("Bạn không có quyền truy cập!");
+
+                return;
+
+            }
+
+            loadingPage = true;
+
+            sessionStorage.setItem(
+                "ocAdminPage",
+                page
+            );
+
+            document.querySelectorAll(
+                ".admin-menu button"
+            ).forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            const activeButton = button ||
+                document.querySelector(
+                    `[data-page="${page}"]`
+                );
+
+            if (activeButton) {
+
+                activeButton.classList.add("active");
+
+            }
+
+            content.replaceChildren();
+
+            const title = document.createElement("h1");
+
+            title.textContent = pageTitles[page];
+
+            content.appendChild(title);
+
+            try {
+
+                switch (page) {
+
+                    case "home":
+                        await showHome();
+                        break;
+
+                    case "fields":
+                        await fieldsPage();
+                        break;
+
+                    case "sports":
+                        await sportsPage();
+                        break;
+
+                    case "orders":
+                        await ordersPage();
+                        break;
+
+                    case "payments":
+                        await paymentsPage();
+                        break;
+
+                    case "users":
+                        await usersPage();
+                        break;
+
+                }
+
+            } catch (error) {
+
+                const message =
+                    document.createElement("p");
+
+                message.className = "admin-error";
+
+                message.textContent = error.message;
+
+                content.appendChild(message);
+
+            } finally {
+
+                loadingPage = false;
+
+            }
+
+        }
+
+        // ==========================================
+        // TRANG TONG QUAN
+        // ==========================================
+
+        async function showHome() {
+
+            const welcome =
+                document.createElement("div");
+
+            welcome.className = "admin-welcome";
+
+            const heading =
+                document.createElement("h2");
+
+            heading.textContent =
+                "Xin chào, " + currentAdmin.fullName;
+
+            welcome.appendChild(heading);
+
+            const description =
+                document.createElement("p");
+
+            description.textContent =
+                "Chào mừng bạn đến với hệ thống quản lý One Circle.";
+
+            welcome.appendChild(description);
+
+            content.appendChild(welcome);
+
+            // THONG KE DU LIEU THUC
+
+            const statsGrid =
+                document.createElement("div");
+
+            statsGrid.className =
+                "admin-function-grid";
+
+            content.appendChild(statsGrid);
+
+            function addStat(icon, name, value) {
+
+                const card =
+                    document.createElement("section");
+
+                card.className = "admin-function-card";
+
+                const iconElement =
+                    document.createElement("i");
+
+                iconElement.className =
+                    "fa-solid " + icon;
+
+                const title =
+                    document.createElement("h3");
+
+                title.textContent = name;
+
+                const number =
+                    document.createElement("h2");
+
+                number.textContent = value;
+
+                card.appendChild(iconElement);
+                card.appendChild(title);
+                card.appendChild(number);
+
+                statsGrid.appendChild(card);
+
+            }
+
+            try {
+
+                const [orders, fields, sports] =
+                    await Promise.all([
+
+                        api("/bookings"),
+
+                        api("/admin/fields"),
+
+                        api("/sports")
+
+                    ]);
+
+                const pending = orders.filter(order =>
+                    [
+                        "ChoXacNhan",
+                        "ChoXacNhanChuyenKhoan"
+                    ].includes(order.bookingStatus)
+                );
+
+                const paid = orders.filter(order =>
+                    order.paymentStatus === "DaThanhToan" &&
+                    order.bookingStatus !== "DaHuy"
+                );
+
+                const revenue = paid.reduce(
+                    (sum, order) =>
+                        sum + Number(order.total || 0),
+                    0
+                );
+
+                addStat(
+                    "fa-calendar-days",
+                    "Tổng đơn đặt sân",
+                    orders.length
+                );
+
+                addStat(
+                    "fa-clock",
+                    "Đơn chờ xác nhận",
+                    pending.length
+                );
+
+                addStat(
+                    "fa-circle-check",
+                    "Đơn đã thanh toán",
+                    paid.length
+                );
+
+                addStat(
+                    "fa-wallet",
+                    "Doanh thu đơn đã thanh toán đủ",
+                    money(revenue)
+                );
+
+                addStat(
+                    "fa-futbol",
+                    "Sân đang hoạt động",
+                    fields.filter(field => field.active).length
+                );
+
+                addStat(
+                    "fa-layer-group",
+                    "Loại sân",
+                    sports.length
+                );
+
+                if (currentAdmin.role === "admin") {
+
+                    const users = await api("/users");
+
+                    addStat(
+                        "fa-users",
+                        "Tổng khách hàng",
+                        users.filter(user =>
+                            user.role === "customer"
+                        ).length
+                    );
+
+                    addStat(
+                        "fa-user-tie",
+                        "Tổng nhân viên",
+                        users.filter(user =>
+                            user.role === "staff"
+                        ).length
+                    );
+
+                }
+
+            } catch (error) {
+
+                const message =
+                    document.createElement("p");
+
+                message.textContent =
+                    "Không thể tải thống kê: " +
+                    error.message;
+
+                statsGrid.appendChild(message);
+
+            }
+
+            // DANH SACH CHUC NANG
+
+            const sectionTitle =
+                document.createElement("h2");
+
+            sectionTitle.textContent =
+                "Chức năng quản lý";
+
+            content.appendChild(sectionTitle);
+
+            const grid =
+                document.createElement("div");
+
+            grid.className = "admin-function-grid";
+
+            const functions = [
+
+                {
+                    page: "fields",
+                    icon: "fa-futbol",
+                    name: "Quản lý sân",
+                    desc: "Thêm, sửa, ẩn và mở lại sân.",
+                    admin: true
+                },
+
+                {
+                    page: "sports",
+                    icon: "fa-layer-group",
+                    name: "Quản lý loại sân",
+                    desc: "Quản lý danh mục môn thể thao.",
+                    admin: true
+                },
+
+                {
+                    page: "orders",
+                    icon: "fa-calendar-days",
+                    name: "Quản lý đơn đặt sân",
+                    desc: "Theo dõi và xử lý đơn đặt sân.",
+                    admin: false
+                },
+
+                {
+                    page: "payments",
+                    icon: "fa-wallet",
+                    name: "Quản lý thanh toán",
+                    desc: "Xác nhận đặt cọc và thanh toán.",
+                    admin: false
+                },
+
+                {
+                    page: "users",
+                    icon: "fa-users",
+                    name: "Quản lý người dùng",
+                    desc: "Quản lý tài khoản và phân quyền.",
+                    admin: true
+                }
+
+            ];
+
+            functions.forEach(item => {
+
+                if (
+                    item.admin &&
+                    currentAdmin.role !== "admin"
+                ) return;
+
+                const card =
+                    document.createElement("button");
+
+                card.type = "button";
+
+                card.className = "admin-function-card";
+
+                card.innerHTML = `
+                    <i class="fa-solid ${item.icon}"></i>
+                    <h3>${item.name}</h3>
+                    <p>${item.desc}</p>
+                    <span>Quản lý ngay →</span>
+                `;
+
+                card.onclick = () =>
+                    showPage(item.page);
+
+                grid.appendChild(card);
+
+            });
+
+            content.appendChild(grid);
+
+        }
+
+        // ==========================================
+        // DANG XUAT
+        // ==========================================
+
+        async function logoutAdmin() {
+
+            if (!confirm("Bạn muốn đăng xuất?")) {
+
+                return;
+
+            }
+
+            try {
+
+                await api("/logout", "POST");
+
+                sessionStorage.removeItem("ocAdminPage");
+
+                location.replace("dangnhap.html");
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+        initAdmin();
+
+    </script>
+
+</body>
+</html>

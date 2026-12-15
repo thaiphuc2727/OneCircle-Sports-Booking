@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả đặt sân | One Circle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="payment-page">
+
+    <header class="payment-header">
+        <div class="payment-header-inner">
+
+            <a href="trangchu.html" class="payment-logo">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <nav class="payment-nav">
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html">Danh sách sân</a>
+            </nav>
+
+            <a href="dangnhap.html" class="payment-login">
+                Đăng nhập
+            </a>
+
+        </div>
+    </header>
+
+    <main class="payment-result-main">
+
+        <section id="resultCard" class="payment-result-card">
+
+            <div class="payment-result-icon">✓</div>
+
+            <h1>Đã ghi nhận đơn đặt sân!</h1>
+
+            <p id="resultMessage">
+                Đơn đặt sân của bạn đã được ghi nhận.
+                Vui lòng chờ quản lý xác nhận.
+            </p>
+
+            <div class="payment-result-details">
+
+                <div>
+                    <span>Mã đơn</span>
+                    <strong id="resultId">---</strong>
+                </div>
+
+                <div>
+                    <span>Tên sân</span>
+                    <strong id="resultField">---</strong>
+                </div>
+
+                <div>
+                    <span>Ngày chơi</span>
+                    <strong id="resultDate">---</strong>
+                </div>
+
+                <div>
+                    <span>Khung giờ</span>
+                    <strong id="resultTime">---</strong>
+                </div>
+
+                <div>
+                    <span>Thời lượng</span>
+                    <strong id="resultDuration">---</strong>
+                </div>
+
+                <div>
+                    <span>Phương thức thanh toán</span>
+                    <strong id="resultMethod">---</strong>
+                </div>
+
+                <div>
+                    <span>Trạng thái đơn</span>
+                    <strong id="resultStatus">---</strong>
+                </div>
+
+                <div>
+                    <span>Trạng thái thanh toán</span>
+                    <strong id="resultPaymentStatus">---</strong>
+                </div>
+
+                <div class="payment-result-total">
+                    <span>Tổng tiền</span>
+                    <strong id="resultTotal">---</strong>
+                </div>
+
+            </div>
+
+            <div id="resultNotice" class="payment-result-notice">
+                Đây là đơn đặt sân demo. Chưa có xác nhận
+                từ hệ thống quản lý sân thực tế.
+            </div>
+
+            <div class="payment-result-actions">
+
+                <a href="danhsachsan.html"
+                   class="payment-result-button">
+                    Tiếp tục xem sân
+                </a>
+
+                <a href="trangchu.html"
+                   class="payment-result-secondary">
+                    Về trang chủ
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="payment-footer">
+        © 2026 One Circle. All rights reserved.
+    </footer>
+
+    <script>
+
+        // =====================================
+        // 1. LAY DON VUA DAT
+        // =====================================
+
+        let booking = null;
+
+        try {
+
+            const stored = sessionStorage.getItem(
+                "onecircle_last_booking"
+            );
+
+            booking = stored ? JSON.parse(stored) : null;
+
+        } catch (error) {
+            booking = null;
+        }
+
+        // =====================================
+        // 2. HAM HO TRO
+        // =====================================
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat("vi-VN")
+                .format(amount) + "đ";
+        }
+
+        function formatDate(dateString) {
+
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString || "")) {
+                return "---";
+            }
+
+            return dateString.split("-").reverse().join("/");
+        }
+
+        // =====================================
+        // 3. HIEN THI KET QUA
+        // =====================================
+
+        if (!booking || !booking.bookingId) {
+
+            document.getElementById("resultCard").innerHTML = `
+                <h1>Không tìm thấy đơn đặt sân</h1>
+                <p>
+                    Vui lòng quay lại danh sách sân
+                    để thực hiện đặt lịch.
+                </p>
+
+                <a href="danhsachsan.html"
+                   class="payment-result-button">
+                    Xem danh sách sân
+                </a>
+            `;
+
+        } else {
+
+            document.getElementById("resultId").textContent =
+                booking.bookingId;
+
+            document.getElementById("resultField").textContent =
+                booking.fieldName;
+
+            document.getElementById("resultDate").textContent =
+                formatDate(booking.date);
+
+            document.getElementById("resultTime").textContent =
+                booking.startTime + " - " + booking.endTime;
+
+            document.getElementById("resultDuration").textContent =
+                booking.duration + " giờ";
+
+            document.getElementById("resultTotal").textContent =
+                formatMoney(booking.total);
+
+            const isBank =
+                booking.paymentMethod === "ChuyenKhoan";
+
+            document.getElementById("resultMethod").textContent =
+                isBank
+                    ? "Chuyển khoản ngân hàng"
+                    : "Thanh toán tại sân";
+
+            document.getElementById("resultStatus").textContent =
+                isBank
+                    ? "Chờ xác nhận chuyển khoản"
+                    : "Chờ xác nhận";
+
+            document.getElementById("resultPaymentStatus").textContent =
+                isBank
+                    ? "Chờ quản lý kiểm tra"
+                    : "Chưa thanh toán";
+
+            if (isBank) {
+
+                document.getElementById("resultMessage").textContent =
+                    "Hệ thống đã ghi nhận thông báo chuyển khoản " +
+                    "của bạn. Vui lòng chờ quản lý kiểm tra giao dịch.";
+
+                document.getElementById("resultNotice").textContent =
+                    "Lưu ý: Khách đã thông báo chuyển khoản, " +
+                    "nhưng hệ thống chưa xác minh tiền đã vào tài khoản.";
+
+            } else {
+
+                document.getElementById("resultMessage").textContent =
+                    "Đơn đặt sân demo đã được ghi nhận. " +
+                    "Bạn sẽ thanh toán trực tiếp tại sân.";
+
+                document.getElementById("resultNotice").textContent =
+                    "Bạn đã chọn thanh toán tại sân. " +
+                    "Hiện chưa có khoản thanh toán nào được xác nhận.";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

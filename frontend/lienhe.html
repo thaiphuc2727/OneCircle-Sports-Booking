@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Liên hệ | One Circle</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="api.js"></script>
+</head>
+
+<body class="fields-page oc-extra">
+
+    <!-- HEADER -->
+    <header class="fields-header">
+
+        <div class="fields-header-inner">
+
+            <a class="fields-logo" href="trangchu.html">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <nav class="fields-nav">
+
+                <a href="trangchu.html">Trang chủ</a>
+
+                <a href="danhsachsan.html">Danh sách sân</a>
+
+                <a href="banggia.html">Bảng giá</a>
+
+                <a href="lienhe.html" class="active">Liên hệ</a>
+
+            </nav>
+
+            <a class="fields-login" href="dangnhap.html">
+                Đăng nhập
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- BANNER -->
+    <section class="fields-hero">
+
+        <div class="fields-hero-inner">
+
+            <span class="fields-tag">
+                ONE CIRCLE CAM RANH
+            </span>
+
+            <h1>Liên hệ</h1>
+
+            <p>
+                Đồng hành cùng bạn trong từng trận đấu.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- NOI DUNG -->
+    <main class="fields-main">
+
+        <div class="fields-section-heading">
+
+            <div>
+
+                <span>ONE CIRCLE SUPPORT</span>
+
+                <h2>Liên hệ với chúng tôi</h2>
+
+                <p>
+                    Hỗ trợ thông tin sân, lịch đặt và thanh toán.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="oc-contact">
+
+            <!-- THONG TIN LIEN HE -->
+            <section class="oc-card">
+
+                <h2>Thông tin liên hệ</h2>
+
+                <div class="oc-info">
+
+                    <h3>📍 Địa chỉ</h3>
+
+                    <p>Cam Ranh, Khánh Hòa, Việt Nam</p>
+
+                </div>
+
+                <div class="oc-info">
+
+                    <h3>☎ Hotline</h3>
+
+                    <p>Đang cập nhật</p>
+
+                </div>
+
+                <div class="oc-info">
+
+                    <h3>✉ Email</h3>
+
+                    <p>Đang cập nhật</p>
+
+                </div>
+
+                <div class="oc-info">
+
+                    <h3>🕒 Giờ hoạt động</h3>
+
+                    <p>
+                        Vui lòng kiểm tra khung giờ còn trống
+                        trên hệ thống.
+                    </p>
+
+                </div>
+
+                <a class="fields-login" href="danhsachsan.html">
+                    Kiểm tra lịch sân
+                </a>
+
+            </section>
+
+            <!-- FORM LIEN HE -->
+            <section class="oc-card">
+
+                <h2>Gửi yêu cầu hỗ trợ</h2>
+
+                <p>
+                    Hãy để lại thông tin và nội dung cần hỗ trợ.
+                </p>
+
+                <form class="oc-form" id="contactForm">
+
+                    <label for="fullName">Họ và tên</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Nhập họ và tên"
+                        maxlength="150"
+                        required
+                    >
+
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Nhập địa chỉ email"
+                        required
+                    >
+
+                    <label for="phone">Số điện thoại</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Nhập số điện thoại"
+                        maxlength="20"
+                    >
+
+                    <label for="topic">Chủ đề liên hệ</label>
+
+                    <select id="topic">
+
+                        <option value="Đặt sân">
+                            Hỗ trợ đặt sân
+                        </option>
+
+                        <option value="Thanh toán">
+                            Hỗ trợ thanh toán
+                        </option>
+
+                        <option value="Hủy lịch">
+                            Hỗ trợ hủy lịch
+                        </option>
+
+                        <option value="Góp ý">
+                            Góp ý dịch vụ
+                        </option>
+
+                        <option value="Khác">
+                            Nội dung khác
+                        </option>
+
+                    </select>
+
+                    <label for="message">Nội dung</label>
+
+                    <textarea
+                        id="message"
+                        rows="5"
+                        maxlength="2000"
+                        placeholder="Nhập nội dung cần hỗ trợ..."
+                        required
+                    ></textarea>
+
+                    <button class="fields-login" type="submit">
+                        Tạo nội dung liên hệ
+                    </button>
+
+                    <p id="contactStatus" role="status"></p>
+
+                    <textarea
+                        id="draft"
+                        rows="7"
+                        readonly
+                        hidden
+                    ></textarea>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- CAU HOI THUONG GAP -->
+        <section class="oc-card oc-faq">
+
+            <h2>Câu hỏi thường gặp</h2>
+
+            <details>
+
+                <summary>Làm thế nào để đặt sân?</summary>
+
+                <p>
+                    Truy cập danh sách sân, chọn sân phù hợp,
+                    chọn ngày và khung giờ, sau đó thanh toán đặt cọc.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Tôi cần đặt cọc bao nhiêu?</summary>
+
+                <p>
+                    Khách hàng cần đặt cọc 50% tổng giá trị đơn đặt sân.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Làm sao để kiểm tra thanh toán?</summary>
+
+                <p>
+                    Đăng nhập tài khoản và truy cập trang lịch sử
+                    đặt sân để kiểm tra trạng thái thanh toán.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>Tôi có thể hủy lịch đặt sân không?</summary>
+
+                <p>
+                    Khách hàng có thể kiểm tra tùy chọn hủy lịch
+                    trong trang lịch sử đặt sân.
+                </p>
+
+            </details>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fields-footer">
+
+        <div class="fields-footer-inner">
+
+            <div>
+
+                <h3>ONE CIRCLE</h3>
+
+                <p>Cam Ranh, Khánh Hòa</p>
+
+                <p>Không gian thể thao dành cho mọi người.</p>
+
+            </div>
+
+            <div>
+
+                <h4>Khám phá</h4>
+
+                <a href="trangchu.html">Trang chủ</a>
+
+                <a href="danhsachsan.html">Danh sách sân</a>
+
+                <a href="banggia.html">Bảng giá</a>
+
+            </div>
+
+            <div>
+
+                <h4>Hỗ trợ khách hàng</h4>
+
+                <a href="lienhe.html">Liên hệ</a>
+
+                <a href="lichsudatsan.html">Lịch sử đặt sân</a>
+
+            </div>
+
+        </div>
+
+        <div class="fields-footer-bottom">
+
+            © 2026 One Circle. Chơi hết mình.
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const topic =
+                document.getElementById("topic").value;
+
+            const message =
+                document.getElementById("message").value.trim();
+
+            const status =
+                document.getElementById("contactStatus");
+
+            if (!fullName || !email || !message) {
+
+                status.style.color = "red";
+
+                status.textContent =
+                    "Vui lòng nhập đầy đủ thông tin.";
+
+                return;
+            }
+
+            const draft = document.getElementById("draft");
+
+            draft.value =
+                "Họ tên: " + fullName + "\n" +
+                "Email: " + email + "\n" +
+                "Số điện thoại: " + phone + "\n" +
+                "Chủ đề: " + topic + "\n" +
+                "Nội dung: " + message;
+
+            draft.hidden = false;
+
+            draft.focus();
+
+            draft.select();
+
+            status.style.color = "#208344";
+
+            status.textContent =
+                "Đã tạo nội dung liên hệ. " +
+                "Bạn có thể sao chép nội dung này. " +
+                "Yêu cầu chưa được gửi đến máy chủ.";
+
+        });
+
+    </script>
+
+    <script src="nav.js"></script>
+
+</body>
+</html>

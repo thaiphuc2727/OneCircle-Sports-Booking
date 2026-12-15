@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng giá thuê sân | One Circle</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="api.js"></script>
+</head>
+
+<body class="fields-page oc-extra">
+
+    <!-- HEADER -->
+    <header class="fields-header">
+        <div class="fields-header-inner">
+
+            <a class="fields-logo" href="trangchu.html">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <nav class="fields-nav">
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html">Danh sách sân</a>
+                <a href="banggia.html" class="active">Bảng giá</a>
+                <a href="lienhe.html">Liên hệ</a>
+            </nav>
+
+            <a class="fields-login" href="dangnhap.html">
+                Đăng nhập
+            </a>
+
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="fields-hero">
+        <div class="fields-hero-inner">
+
+            <span class="fields-tag">ONE CIRCLE CAM RANH</span>
+
+            <h1>Bảng giá thuê sân</h1>
+
+            <p>
+                Minh bạch chi phí, lựa chọn sân phù hợp
+                và đặt lịch dễ dàng.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- BANG GIA -->
+    <main class="fields-main">
+
+        <div class="fields-section-heading">
+            <div>
+                <span>GIÁ THUÊ THEO GIỜ</span>
+                <h2>Chọn sân phù hợp</h2>
+                <p>Giá thuê sân được tính theo giờ.</p>
+            </div>
+        </div>
+
+        <p id="priceStatus" class="oc-status">
+            Đang tải bảng giá...
+        </p>
+
+        <div id="priceGrid" class="oc-grid"></div>
+
+        <!-- CHINH SACH DAT SAN -->
+        <div class="oc-note">
+
+            <h3>Thông tin đặt sân</h3>
+
+            <p>
+                Khách hàng cần đặt cọc 50% tổng giá trị đơn đặt sân.
+            </p>
+
+            <p>
+                Vui lòng kiểm tra lịch trống trước khi thanh toán.
+            </p>
+
+            <p>
+                Nhân viên sẽ kiểm tra và xác nhận chuyển khoản.
+            </p>
+
+            <a href="danhsachsan.html">
+                Xem danh sách sân →
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fields-footer">
+
+        <div class="fields-footer-inner">
+
+            <div>
+                <h3>ONE CIRCLE</h3>
+                <p>Cam Ranh, Khánh Hòa</p>
+                <p>Không gian thể thao dành cho mọi người.</p>
+            </div>
+
+            <div>
+                <h4>Khám phá</h4>
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html">Danh sách sân</a>
+                <a href="banggia.html">Bảng giá</a>
+            </div>
+
+            <div>
+                <h4>Hỗ trợ khách hàng</h4>
+                <a href="lienhe.html">Liên hệ</a>
+                <a href="lichsudatsan.html">Lịch sử đặt sân</a>
+            </div>
+
+        </div>
+
+        <div class="fields-footer-bottom">
+            © 2026 One Circle. Chơi hết mình.
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const groups = [
+            [
+                "caulong",
+                "Cầu lông",
+                "1626224583764-f87db24ac4ea",
+                [70000, 80000, 90000]
+            ],
+            [
+                "bongro",
+                "Bóng rổ",
+                "1546519638-68e109498ffc",
+                [100000, 120000, 160000]
+            ],
+            [
+                "dabanh",
+                "Bóng đá",
+                "1574629810360-7efbbe195018",
+                [180000, 200000, 220000]
+            ]
+        ];
+
+        function money(value) {
+            return Number(value).toLocaleString("vi-VN") + "đ";
+        }
+
+        function createElement(tag, className, content) {
+
+            const element = document.createElement(tag);
+
+            if (className) {
+                element.className = className;
+            }
+
+            if (content !== undefined) {
+                element.textContent = content;
+            }
+
+            return element;
+        }
+
+        function renderPrices(fields, live) {
+
+            const grid = document.getElementById("priceGrid");
+
+            grid.replaceChildren();
+
+            for (const [code, label, image, prices] of groups) {
+
+                const rows = fields.filter(
+                    field => field.sport === code
+                );
+
+                const card = createElement("article", "oc-card");
+
+                const photo = createElement("img");
+
+                photo.src =
+                    "https://images.unsplash.com/photo-" +
+                    image +
+                    "?auto=format&fit=crop&w=900&q=85";
+
+                photo.alt = label;
+
+                card.appendChild(photo);
+
+                card.appendChild(
+                    createElement("h2", "", label)
+                );
+
+                const minPrice = rows.length
+                    ? "Từ " + money(
+                        Math.min(...rows.map(field => field.price))
+                    ) + "/giờ"
+                    : "Chưa có sân";
+
+                card.appendChild(
+                    createElement("p", "oc-price", minPrice)
+                );
+
+                for (const field of rows) {
+
+                    const line = createElement("div", "oc-line");
+
+                    const info = createElement("div");
+
+                    info.appendChild(
+                        createElement("strong", "", field.name)
+                    );
+
+                    info.appendChild(
+                        createElement(
+                            "small",
+                            "",
+                            money(field.price) + "/giờ"
+                        )
+                    );
+
+                    const button = createElement(
+                        "a",
+                        "fields-login",
+                        "Đặt sân"
+                    );
+
+                    if (live) {
+
+                        button.href =
+                            "datsan.html?san=" +
+                            encodeURIComponent(field.id) +
+                            "&mon=" +
+                            encodeURIComponent(code);
+
+                    } else {
+
+                        button.href =
+                            "danhsachsan.html?mon=" +
+                            encodeURIComponent(code);
+                    }
+
+                    line.appendChild(info);
+                    line.appendChild(button);
+
+                    card.appendChild(line);
+                }
+
+                grid.appendChild(card);
+            }
+        }
+
+        async function loadPrices() {
+
+            const status = document.getElementById("priceStatus");
+
+            try {
+
+                // Lay du lieu tu Backend va SQL Server
+                const fields = await api("/fields");
+
+                renderPrices(fields, true);
+
+                status.textContent =
+                    "Bảng giá hiện tại từ hệ thống.";
+
+            } catch (error) {
+
+                // Du lieu tham khao khi Backend chua hoat dong
+                const sampleFields = groups.flatMap(
+                    ([sport, label, image, prices]) =>
+                        prices.map((price, index) => ({
+                            sport: sport,
+                            price: price,
+                            name:
+                                "Sân " +
+                                label.toLowerCase() +
+                                " One Circle 0" +
+                                (index + 1)
+                        }))
+                );
+
+                renderPrices(sampleFields, false);
+
+                status.textContent =
+                    "Giá tham khảo. Chưa kết nối được máy chủ.";
+            }
+        }
+
+        loadPrices();
+
+    </script>
+
+    <script src="nav.js"></script>
+
+</body>
+</html>

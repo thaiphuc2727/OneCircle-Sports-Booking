@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản | One Circle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="oc-management">
+
+    <main>
+        <a href="trangchu.html">← Trang chủ</a>
+        <a href="lichsudatsan.html">Lịch sử đặt sân</a>
+
+        <h1>Thông tin tài khoản</h1>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="manage.js"></script>
+    <script src="nav.js"></script>
+
+    <script>
+        profilePage().catch(e => el("p", e.message));
+    </script>
+
+</body>
+</html>

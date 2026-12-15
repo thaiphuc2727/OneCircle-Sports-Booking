@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Đăng nhập | One Circle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- BANNER BÊN TRÁI -->
+        <div class="login-banner">
+
+            <a href="trangchu.html" class="login-logo">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <div class="login-banner-content">
+
+                <span class="login-tag">
+                    ONE CIRCLE SPORTS
+                </span>
+
+                <h1>
+                    Kết nối đam mê.<br>
+                    <em>Bứt phá giới hạn.</em>
+                </h1>
+
+                <p>
+                    Đăng nhập để đặt sân nhanh chóng,
+                    quản lý lịch chơi và tận hưởng
+                    những trận đấu tuyệt vời cùng One Circle.
+                </p>
+
+            </div>
+
+            <div class="login-banner-bottom">
+                ⚡ Đặt sân nhanh &nbsp;&nbsp;
+                ✓ Tiện lợi &nbsp;&nbsp;
+                ★ Thể thao mỗi ngày
+            </div>
+
+        </div>
+
+        <!-- FORM BÊN PHẢI -->
+        <div class="login-form-area">
+
+            <div class="login-form-wrapper">
+
+                <a href="trangchu.html" class="login-back">
+                    ← Quay về trang chủ
+                </a>
+
+                <div class="login-heading">
+
+                    <span>CHÀO MỪNG TRỞ LẠI</span>
+
+                    <h2>Đăng nhập</h2>
+
+                    <p>
+                        Nhập thông tin tài khoản để tiếp tục.
+                    </p>
+
+                </div>
+
+                <form id="loginForm">
+
+                    <!-- EMAIL -->
+                    <div class="login-input-group">
+
+                        <label for="email">Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Nhập địa chỉ email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- MẬT KHẨU -->
+                    <div class="login-input-group">
+
+                        <label for="password">Mật khẩu</label>
+
+                        <div class="login-password-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Nhập mật khẩu"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword">
+                                Hiện
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- GHI NHỚ -->
+                    <div class="login-options">
+
+                        <label class="login-remember">
+                            <input type="checkbox" id="remember">
+                            Ghi nhớ email
+                        </label>
+
+                        <a href="quenmatkhau.html">
+                            Quên mật khẩu?
+                        </a>
+
+                    </div>
+
+                    <!-- THÔNG BÁO -->
+                    <p
+                        id="errorMessage"
+                        class="login-error"
+                        role="alert">
+                    </p>
+
+                    <!-- ĐĂNG NHẬP -->
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-submit">
+                        Đăng nhập →
+                    </button>
+
+                </form>
+
+                <div class="login-divider">
+                    <span>HOẶC</span>
+                </div>
+
+                <p class="login-register">
+                    Chưa có tài khoản?
+                    <a href="dangky.html">
+                        Đăng ký ngay
+                    </a>
+                </p>
+
+                <p class="login-copyright">
+                    © 2026 One Circle. Chơi hết mình.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- KẾT NỐI BACKEND -->
+    <script src="api.js"></script>
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const emailInput =
+            document.getElementById("email");
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        const remember =
+            document.getElementById("remember");
+
+
+        // =====================================
+        // 1. HIỆN / ẨN MẬT KHẨU
+        // =====================================
+
+        togglePassword.addEventListener("click", function () {
+
+            const hidden =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                hidden ? "text" : "password";
+
+            togglePassword.textContent =
+                hidden ? "Ẩn" : "Hiện";
+
+        });
+
+
+        // =====================================
+        // 2. GHI NHỚ EMAIL
+        // =====================================
+
+        const savedEmail =
+            localStorage.getItem("onecircle_email");
+
+        if (savedEmail) {
+
+            emailInput.value = savedEmail;
+            remember.checked = true;
+
+        }
+
+
+        // =====================================
+        // 3. ĐĂNG NHẬP BẰNG SQL SERVER
+        // =====================================
+
+        loginForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const email =
+                emailInput.value.trim().toLowerCase();
+
+            const password =
+                passwordInput.value;
+
+            errorMessage.textContent = "";
+            errorMessage.style.color = "#ef4444";
+
+            if (!email || !password) {
+
+                errorMessage.textContent =
+                    "Vui lòng nhập đầy đủ thông tin!";
+
+                return;
+
+            }
+
+            loginButton.disabled = true;
+
+            loginButton.textContent =
+                "Đang đăng nhập...";
+
+            try {
+
+                // Gửi thông tin đến Backend
+                const result = await api("/login", "POST", {
+                    email: email,
+                    password: password
+                });
+
+                // Hỗ trợ dữ liệu trả về trực tiếp hoặc trong user
+                const user = result.user || result;
+
+                console.log("Đăng nhập thành công:", user);
+
+                // Kiểm tra phiên đăng nhập
+                const sessionResult = await api("/me");
+
+                const sessionUser =
+                    sessionResult?.user || sessionResult;
+
+                if (!sessionUser || !sessionUser.role) {
+
+                    throw new Error(
+                        "Đăng nhập thành công nhưng không tìm thấy phiên đăng nhập."
+                    );
+
+                }
+
+                // Ghi nhớ email, không lưu mật khẩu
+                if (remember.checked) {
+
+                    localStorage.setItem(
+                        "onecircle_email",
+                        email
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+                        "onecircle_email"
+                    );
+
+                }
+
+                const role =
+                    String(sessionUser.role)
+                        .trim()
+                        .toLowerCase();
+
+                errorMessage.style.color = "#15803d";
+
+                errorMessage.textContent =
+                    "Đăng nhập thành công!";
+
+                // =================================
+                // 4. PHÂN QUYỀN TÀI KHOẢN
+                // =================================
+
+                if (role === "admin" || role === "staff") {
+
+                    window.location.replace("admin.html");
+
+                } else {
+
+                    window.location.replace("trangchu.html");
+
+                }
+
+            } catch (error) {
+
+                console.error("Lỗi đăng nhập:", error);
+
+                errorMessage.style.color = "#ef4444";
+
+                errorMessage.textContent =
+                    error.message || "Đăng nhập thất bại!";
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent =
+                    "Đăng nhập →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

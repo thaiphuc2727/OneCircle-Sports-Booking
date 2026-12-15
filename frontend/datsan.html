@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt sân | One Circle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="booking-page">
+
+    <!-- HEADER -->
+    <header class="booking-header">
+        <div class="booking-header-inner">
+            <a href="trangchu.html" class="booking-logo">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <nav class="booking-nav">
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html">Danh sách sân</a>
+                <a href="datsan.html" class="active">Đặt sân</a>
+            </nav>
+
+            <a href="dangnhap.html" class="booking-login">
+                Đăng nhập
+            </a>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="booking-hero">
+        <div class="booking-hero-inner">
+            <span>ONE CIRCLE SPORTS</span>
+            <h1>Đặt sân thể thao</h1>
+            <p>Chọn lịch chơi phù hợp và sẵn sàng ra sân!</p>
+        </div>
+    </section>
+
+    <!-- NOI DUNG -->
+    <main class="booking-main">
+
+        <!-- THANH TIEN TRINH -->
+        <div class="booking-steps">
+            <div class="booking-step completed">
+                <span>1</span>
+                Chọn sân
+            </div>
+
+            <div class="booking-step active">
+                <span>2</span>
+                Đặt lịch
+            </div>
+
+            <div class="booking-step">
+                <span>3</span>
+                Thanh toán
+            </div>
+        </div>
+
+        <div class="booking-layout">
+
+            <!-- COT TRAI -->
+            <div class="booking-left">
+
+                <!-- THONG TIN SAN -->
+                <section class="booking-card">
+                    <div class="booking-card-heading">
+                        <span>01</span>
+                        <h2>Thông tin sân</h2>
+                    </div>
+
+                    <div class="booking-field-info">
+                        <img
+                            id="fieldImage"
+                            src=""
+                            alt="Hình ảnh sân"
+                        >
+
+                        <div>
+                            <span id="fieldSport" class="booking-sport">
+                                Môn thể thao
+                            </span>
+
+                            <h3 id="fieldName">Đang tải sân...</h3>
+
+                            <p>📍 Cam Ranh, Khánh Hòa</p>
+
+                            <strong id="fieldPrice">
+                                0đ / giờ
+                            </strong>
+                        </div>
+                    </div>
+
+                    <a href="danhsachsan.html" class="booking-change">
+                        ← Chọn sân khác
+                    </a>
+                </section>
+
+                <!-- CHON LICH -->
+                <section class="booking-card">
+                    <div class="booking-card-heading">
+                        <span>02</span>
+                        <h2>Chọn ngày và giờ</h2>
+                    </div>
+
+                    <form id="bookingForm">
+
+                        <div class="booking-input-group">
+                            <label for="bookingDate">
+                                Ngày đặt sân
+                            </label>
+
+                            <input
+                                type="date"
+                                id="bookingDate"
+                                required
+                            >
+                        </div>
+
+                        <div class="booking-time-grid">
+
+                            <div class="booking-input-group">
+                                <label for="startTime">
+                                    Giờ bắt đầu
+                                </label>
+
+                                <select id="startTime" required>
+                                    <option value="">
+                                        Chọn giờ bắt đầu
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="booking-input-group">
+                                <label for="endTime">
+                                    Giờ kết thúc
+                                </label>
+
+                                <select id="endTime" required>
+                                    <option value="">
+                                        Chọn giờ kết thúc
+                                    </option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <p class="booking-note">
+                            ⏰ Giờ hoạt động demo: 06:00 – 23:00.
+                            Thời gian đặt tối thiểu 1 giờ.
+                        </p>
+
+                        <!-- THONG TIN NGUOI DAT -->
+                        <div class="booking-card-heading booking-contact-heading">
+                            <span>03</span>
+                            <h2>Thông tin liên hệ</h2>
+                        </div>
+
+                        <div class="booking-input-group">
+                            <label for="customerName">
+                                Họ và tên
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                placeholder="Nhập họ tên của bạn"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="booking-time-grid">
+
+                            <div class="booking-input-group">
+                                <label for="customerPhone">
+                                    Số điện thoại
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="customerPhone"
+                                    placeholder="Nhập số điện thoại"
+                                    maxlength="10"
+                                    autocomplete="tel"
+                                    required
+                                >
+                            </div>
+
+                            <div class="booking-input-group">
+                                <label for="customerEmail">
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="customerEmail"
+                                    placeholder="Nhập email"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="booking-input-group">
+                            <label for="bookingNote">
+                                Ghi chú (không bắt buộc)
+                            </label>
+
+                            <textarea
+                                id="bookingNote"
+                                rows="4"
+                                maxlength="300"
+                                placeholder="Yêu cầu thêm nếu có..."
+                            ></textarea>
+                        </div>
+
+                        <p id="bookingError"
+                           class="booking-error"
+                           role="alert"></p>
+
+                        <button type="submit" class="booking-submit">
+                            Tiếp tục thanh toán →
+                        </button>
+
+                    </form>
+                </section>
+            </div>
+
+            <!-- COT PHAI -->
+            <aside class="booking-right">
+                <div class="booking-summary">
+
+                    <h2>Chi tiết đặt sân</h2>
+                    <p class="booking-summary-subtitle">
+                        Kiểm tra lại thông tin đặt lịch
+                    </p>
+
+                    <div class="booking-summary-row">
+                        <span>Sân đã chọn</span>
+                        <strong id="summaryField">---</strong>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Ngày chơi</span>
+                        <strong id="summaryDate">---</strong>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Khung giờ</span>
+                        <strong id="summaryTime">---</strong>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Thời lượng</span>
+                        <strong id="summaryDuration">0 giờ</strong>
+                    </div>
+
+                    <div class="booking-summary-row">
+                        <span>Đơn giá</span>
+                        <strong id="summaryPrice">0đ</strong>
+                    </div>
+
+                    <div class="booking-summary-total">
+                        <span>Tổng thanh toán</span>
+                        <strong id="summaryTotal">0đ</strong>
+                    </div>
+
+                    <p class="booking-summary-note">
+                        Giá hiển thị là giá demo.
+                        Chưa phát sinh thanh toán thật.
+                    </p>
+
+                </div>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="booking-footer">
+        © 2026 One Circle. Chơi hết mình.
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // ======================================
+        // 1. DANH SACH SAN MAU
+        // ID PHAI TRUNG VOI danhsachsan.html
+        // ======================================
+
+        const fields = [
+            {
+                id: 1,
+                name: "Sân cầu lông One Circle 01",
+                sport: "caulong",
+                sportName: "Cầu lông",
+                price: 70000,
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 2,
+                name: "Sân cầu lông One Circle 02",
+                sport: "caulong",
+                sportName: "Cầu lông",
+                price: 80000,
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 3,
+                name: "Sân cầu lông One Circle 03",
+                sport: "caulong",
+                sportName: "Cầu lông",
+                price: 90000,
+                image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 4,
+                name: "Sân bóng rổ One Circle 01",
+                sport: "bongro",
+                sportName: "Bóng rổ",
+                price: 100000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 5,
+                name: "Sân bóng rổ One Circle 02",
+                sport: "bongro",
+                sportName: "Bóng rổ",
+                price: 120000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 6,
+                name: "Sân bóng rổ One Circle 03",
+                sport: "bongro",
+                sportName: "Bóng rổ",
+                price: 160000,
+                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 7,
+                name: "Sân bóng đá One Circle 01",
+                sport: "dabanh",
+                sportName: "Đá bóng",
+                price: 180000,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 8,
+                name: "Sân bóng đá One Circle 02",
+                sport: "dabanh",
+                sportName: "Đá bóng",
+                price: 200000,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 9,
+                name: "Sân bóng đá One Circle 03",
+                sport: "dabanh",
+                sportName: "Đá bóng",
+                price: 220000,
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=85"
+            }
+        ];
+
+        // ======================================
+        // 2. LAY SAN TU URL
+        // ======================================
+
+        const params = new URLSearchParams(window.location.search);
+        const fieldId = Number(params.get("san"));
+
+        const selectedField = fields.find(function(field) {
+            return field.id === fieldId;
+        });
+
+        // ======================================
+        // 3. LAY CAC PHAN TU
+        // ======================================
+
+        const bookingForm = document.getElementById("bookingForm");
+        const bookingDate = document.getElementById("bookingDate");
+        const startTime = document.getElementById("startTime");
+        const endTime = document.getElementById("endTime");
+        const bookingError = document.getElementById("bookingError");
+
+        const summaryField = document.getElementById("summaryField");
+        const summaryDate = document.getElementById("summaryDate");
+        const summaryTime = document.getElementById("summaryTime");
+        const summaryDuration = document.getElementById("summaryDuration");
+        const summaryPrice = document.getElementById("summaryPrice");
+        const summaryTotal = document.getElementById("summaryTotal");
+
+        // ======================================
+        // 4. DINH DANG TIEN
+        // ======================================
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat("vi-VN").format(amount) + "đ";
+        }
+
+        // Lay ngay dia phuong, tranh sai ngay do UTC
+        function getLocalDateString(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        // ======================================
+        // 5. HIEN THI SAN DA CHON
+        // ======================================
+
+        if (!selectedField) {
+
+            bookingForm.querySelector("button[type='submit']").disabled = true;
+
+            document.getElementById("fieldName").textContent =
+                "Không tìm thấy sân. Vui lòng chọn lại!";
+
+            bookingError.textContent =
+                "Mã sân không hợp lệ. Hãy quay về danh sách sân.";
+
+        } else {
+
+            document.getElementById("fieldImage").src = selectedField.image;
+            document.getElementById("fieldImage").alt = selectedField.name;
+
+            document.getElementById("fieldName").textContent =
+                selectedField.name;
+
+            document.getElementById("fieldSport").textContent =
+                selectedField.sportName;
+
+            document.getElementById("fieldPrice").textContent =
+                formatMoney(selectedField.price) + " / giờ";
+
+            summaryField.textContent = selectedField.name;
+            summaryPrice.textContent =
+                formatMoney(selectedField.price) + " / giờ";
+        }
+
+        // ======================================
+        // 6. TAO CAC KHUNG GIO
+        // ======================================
+
+        function populateTimeOptions() {
+
+            for (let hour = 6; hour <= 22; hour++) {
+
+                const time = String(hour).padStart(2, "0") + ":00";
+
+                const option = document.createElement("option");
+                option.value = time;
+                option.textContent = time;
+
+                startTime.appendChild(option);
+            }
+
+            for (let hour = 7; hour <= 23; hour++) {
+
+                const time = String(hour).padStart(2, "0") + ":00";
+
+                const option = document.createElement("option");
+                option.value = time;
+                option.textContent = time;
+
+                endTime.appendChild(option);
+            }
+        }
+
+        populateTimeOptions();
+
+        // ======================================
+        // 7. NGAY MAC DINH
+        // ======================================
+
+        const today = getLocalDateString(new Date());
+
+        bookingDate.min = today;
+        bookingDate.value = today;
+
+        // ======================================
+        // 8. TINH TIEN
+        // ======================================
+
+        function updateSummary() {
+
+            bookingError.textContent = "";
+
+            if (bookingDate.value) {
+                const parts = bookingDate.value.split("-");
+                summaryDate.textContent =
+                    `${parts[2]}/${parts[1]}/${parts[0]}`;
+            } else {
+                summaryDate.textContent = "---";
+            }
+
+            const start = startTime.value;
+            const end = endTime.value;
+
+            summaryTime.textContent =
+                start && end ? `${start} - ${end}` : "---";
+
+            if (!selectedField || !start || !end) {
+                summaryDuration.textContent = "0 giờ";
+                summaryTotal.textContent = "0đ";
+                return 0;
+            }
+
+            const startHour = Number(start.split(":")[0]);
+            const endHour = Number(end.split(":")[0]);
+
+            const duration = endHour - startHour;
+
+            if (duration <= 0) {
+                summaryDuration.textContent = "0 giờ";
+                summaryTotal.textContent = "0đ";
+                return 0;
+            }
+
+            const total = duration * selectedField.price;
+
+            summaryDuration.textContent = duration + " giờ";
+            summaryTotal.textContent = formatMoney(total);
+
+            return total;
+        }
+
+        bookingDate.addEventListener("change", updateSummary);
+        startTime.addEventListener("change", updateSummary);
+        endTime.addEventListener("change", updateSummary);
+
+        updateSummary();
+
+        // ======================================
+        // 9. KIEM TRA VA DAT SAN
+        // ======================================
+
+        bookingForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            bookingError.textContent = "";
+
+            if (!selectedField) {
+                bookingError.textContent = "Vui lòng chọn sân hợp lệ!";
+                return;
+            }
+
+            if (!bookingDate.value || bookingDate.value < getLocalDateString(new Date())) {
+                bookingError.textContent = "Vui lòng chọn ngày hợp lệ!";
+                return;
+            }
+
+            if (!startTime.value || !endTime.value) {
+                bookingError.textContent = "Vui lòng chọn khung giờ!";
+                return;
+            }
+
+            const startHour = Number(startTime.value.split(":")[0]);
+            const endHour = Number(endTime.value.split(":")[0]);
+
+            if (endHour <= startHour) {
+                bookingError.textContent =
+                    "Giờ kết thúc phải lớn hơn giờ bắt đầu!";
+                return;
+            }
+
+            // Khong cho dat gio da qua trong ngay hom nay
+            const now = new Date();
+
+            if (bookingDate.value === getLocalDateString(now) &&
+                startHour <= now.getHours()) {
+
+                bookingError.textContent =
+                    "Khung giờ bắt đầu đã qua. Vui lòng chọn giờ khác!";
+                return;
+            }
+
+            const customerName =
+                document.getElementById("customerName").value.trim();
+
+            const customerPhone =
+                document.getElementById("customerPhone").value.trim();
+
+            const customerEmail =
+                document.getElementById("customerEmail").value.trim();
+
+            const note =
+                document.getElementById("bookingNote").value.trim();
+
+            if (customerName.length < 2) {
+                bookingError.textContent = "Vui lòng nhập họ tên hợp lệ!";
+                return;
+            }
+
+            if (!/^0\d{9}$/.test(customerPhone)) {
+                bookingError.textContent =
+                    "Số điện thoại phải có 10 chữ số và bắt đầu bằng 0!";
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+                bookingError.textContent = "Email không hợp lệ!";
+                return;
+            }
+
+            const total = updateSummary();
+
+            if (total <= 0) {
+                bookingError.textContent = "Thời gian đặt sân không hợp lệ!";
+                return;
+            }
+
+            // ======================================
+            // LUU THONG TIN DEMO
+            // ======================================
+
+            const booking = {
+                bookingId: "OC" + Date.now(),
+                fieldId: selectedField.id,
+                fieldName: selectedField.name,
+                sport: selectedField.sport,
+                pricePerHour: selectedField.price,
+                date: bookingDate.value,
+                startTime: startTime.value,
+                endTime: endTime.value,
+                duration: endHour - startHour,
+                total: total,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                customerEmail: customerEmail,
+                note: note,
+                paymentStatus: "ChuaThanhToan",
+                bookingStatus: "ChoThanhToan"
+            };
+
+            // Demo: luu tam trong trinh duyet
+            sessionStorage.setItem(
+                "onecircle_pending_booking",
+                JSON.stringify(booking)
+            );
+
+            // Chuyen sang trang thanh toan
+            window.location.href = "thanhtoan.html";
+        });
+
+    </script>
+
+</body>
+</html>

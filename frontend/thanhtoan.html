@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán | One Circle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="payment-page">
+
+    <!-- HEADER -->
+    <header class="payment-header">
+        <div class="payment-header-inner">
+
+            <a href="trangchu.html" class="payment-logo">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <nav class="payment-nav">
+                <a href="trangchu.html">Trang chủ</a>
+                <a href="danhsachsan.html">Danh sách sân</a>
+                <a href="banggia.html">Bảng giá</a>
+                <a href="lienhe.html">Liên hệ</a>
+            </nav>
+
+            <a href="dangnhap.html" class="payment-login">
+                Đăng nhập
+            </a>
+
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="payment-hero">
+        <div class="payment-hero-inner">
+            <span>ONE CIRCLE SPORTS</span>
+            <h1>Thanh toán đặt sân</h1>
+            <p>
+                Hoàn tất thông tin và lựa chọn phương thức
+                thanh toán phù hợp.
+            </p>
+        </div>
+    </section>
+
+    <main class="payment-main">
+
+        <!-- CAC BUOC -->
+        <div class="payment-steps">
+
+            <div class="payment-step completed">
+                <span>1</span> Chọn sân
+            </div>
+
+            <div class="payment-step completed">
+                <span>2</span> Đặt lịch
+            </div>
+
+            <div class="payment-step active">
+                <span>3</span> Thanh toán
+            </div>
+
+        </div>
+
+        <!-- KHONG CO DON -->
+        <section id="paymentEmpty" class="payment-empty" hidden>
+            <div class="payment-empty-icon">🛒</div>
+            <h2>Chưa có đơn đặt sân</h2>
+            <p>
+                Vui lòng chọn sân và đặt lịch trước khi thanh toán.
+            </p>
+
+            <a href="danhsachsan.html">
+                Xem danh sách sân
+            </a>
+        </section>
+
+        <!-- NOI DUNG THANH TOAN -->
+        <div id="paymentContent" class="payment-layout" hidden>
+
+            <!-- BEN TRAI -->
+            <div class="payment-left">
+
+                <!-- PHUONG THUC -->
+                <section class="payment-card">
+
+                    <div class="payment-card-heading">
+                        <span>01</span>
+                        <h2>Phương thức thanh toán</h2>
+                    </div>
+
+                    <p class="payment-description">
+                        Chọn phương thức thanh toán cho đơn đặt sân.
+                    </p>
+
+                    <!-- TIEN MAT -->
+                    <label class="payment-method selected" id="cashCard">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="TienMat"
+                            checked
+                        >
+
+                        <div class="payment-method-icon">💵</div>
+
+                        <div class="payment-method-info">
+                            <h3>Thanh toán tại sân</h3>
+                            <p>
+                                Thanh toán bằng tiền mặt khi đến sân.
+                            </p>
+                        </div>
+
+                    </label>
+
+                    <!-- CHUYEN KHOAN -->
+                    <label class="payment-method" id="bankCard">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="ChuyenKhoan"
+                        >
+
+                        <div class="payment-method-icon">🏦</div>
+
+                        <div class="payment-method-info">
+                            <h3>Chuyển khoản ngân hàng</h3>
+                            <p>
+                                Quét mã QR để thực hiện chuyển khoản.
+                            </p>
+                        </div>
+
+                    </label>
+
+                    <!-- QR CHUYEN KHOAN -->
+                    <div id="bankDetails"
+                         class="payment-bank-details"
+                         hidden>
+
+                        <h3 class="payment-bank-title">
+                            Quét mã QR để chuyển khoản
+                        </h3>
+
+                        <div class="payment-qr-box">
+
+                            <img
+                                src="images/qr-thanhtoan.png"
+                                alt="Mã QR chuyển khoản"
+                                class="payment-qr-image"
+                            >
+
+                            <p>
+                                Mở ứng dụng ngân hàng và quét mã QR.
+                                Kiểm tra đúng thông tin người nhận
+                                trước khi thực hiện giao dịch.
+                            </p>
+
+                        </div>
+
+                        <div class="payment-bank-row">
+                            <span>Mã đơn đặt sân</span>
+                            <strong id="bankTransferContent">---</strong>
+                        </div>
+
+                        <div class="payment-bank-row">
+                            <span>Số tiền cần thanh toán</span>
+                            <strong id="bankTransferAmount">0đ</strong>
+                        </div>
+
+                        <div class="payment-bank-warning">
+                            Lưu ý: Website chưa kết nối trực tiếp
+                            với ngân hàng. Sau khi chuyển khoản,
+                            bạn cần thông báo để quản lý kiểm tra.
+                        </div>
+
+                        <!-- NUT DA CHUYEN KHOAN -->
+                        <div class="payment-transfer-confirm">
+
+                            <p>
+                                Bạn đã thực hiện chuyển khoản?
+                            </p>
+
+                            <button
+                                type="button"
+                                id="bankSuccessButton"
+                                class="payment-bank-success-btn"
+                            >
+                                ✓ Tôi đã chuyển khoản thành công
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- THONG TIN KHACH HANG -->
+                <section class="payment-card">
+
+                    <div class="payment-card-heading">
+                        <span>02</span>
+                        <h2>Thông tin người đặt</h2>
+                    </div>
+
+                    <div class="payment-customer-row">
+                        <span>Họ và tên</span>
+                        <strong id="customerName">---</strong>
+                    </div>
+
+                    <div class="payment-customer-row">
+                        <span>Số điện thoại</span>
+                        <strong id="customerPhone">---</strong>
+                    </div>
+
+                    <div class="payment-customer-row">
+                        <span>Email</span>
+                        <strong id="customerEmail">---</strong>
+                    </div>
+
+                    <div class="payment-customer-row">
+                        <span>Ghi chú</span>
+                        <strong id="customerNote">Không có</strong>
+                    </div>
+
+                </section>
+
+                <!-- XAC NHAN DON -->
+                <section class="payment-card">
+
+                    <label class="payment-agreement">
+
+                        <input
+                            type="checkbox"
+                            id="confirmCheckbox"
+                        >
+
+                        <span>
+                            Tôi xác nhận các thông tin đặt sân
+                            là chính xác và đồng ý tiếp tục.
+                        </span>
+
+                    </label>
+
+                    <p id="paymentError"
+                       class="payment-error"
+                       role="alert"></p>
+
+                    <button
+                        type="button"
+                        id="confirmPayment"
+                        class="payment-confirm-btn"
+                    >
+                        Xác nhận đặt sân →
+                    </button>
+
+                    <a href="#" id="backToBooking" class="payment-back">
+                        ← Quay lại chọn lịch
+                    </a>
+
+                </section>
+
+            </div>
+
+            <!-- BEN PHAI -->
+            <aside class="payment-right">
+
+                <div class="payment-summary">
+
+                    <h2>Đơn đặt sân của bạn</h2>
+
+                    <p>
+                        Kiểm tra thông tin trước khi xác nhận.
+                    </p>
+
+                    <div class="payment-summary-row">
+                        <span>Mã đơn</span>
+                        <strong id="summaryBookingId">---</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Tên sân</span>
+                        <strong id="summaryField">---</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Ngày chơi</span>
+                        <strong id="summaryDate">---</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Khung giờ</span>
+                        <strong id="summaryTime">---</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Thời lượng</span>
+                        <strong id="summaryDuration">---</strong>
+                    </div>
+
+                    <div class="payment-summary-row">
+                        <span>Đơn giá</span>
+                        <strong id="summaryPrice">---</strong>
+                    </div>
+
+                    <div class="payment-summary-total">
+                        <span>Tổng thanh toán</span>
+                        <strong id="summaryTotal">0đ</strong>
+                    </div>
+
+                    <div class="payment-summary-status">
+                        <span>Trạng thái</span>
+                        <strong id="summaryStatus">
+                            Chưa thanh toán
+                        </strong>
+                    </div>
+
+                    <p class="payment-summary-note">
+                        Đơn hàng đang ở chế độ demo.
+                        Thanh toán sẽ cần được quản lý xác nhận.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- POPUP XAC NHAN CHUYEN KHOAN -->
+    <div id="bankConfirmModal" class="payment-modal" hidden>
+
+        <div
+            class="payment-modal-overlay"
+            id="bankModalOverlay"
+        ></div>
+
+        <div
+            class="payment-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bankModalTitle"
+        >
+
+            <div class="payment-modal-icon">✓</div>
+
+            <h2 id="bankModalTitle">
+                Xác nhận chuyển khoản
+            </h2>
+
+            <p>
+                Bạn xác nhận đã thực hiện chuyển khoản
+                cho đơn đặt sân One Circle?
+            </p>
+
+            <div class="payment-modal-notice">
+                Sau khi xác nhận, đơn đặt sân sẽ chuyển sang
+                trạng thái <strong>Chờ xác nhận chuyển khoản</strong>.
+                Hệ thống chưa tự kiểm tra giao dịch ngân hàng.
+            </div>
+
+            <div class="payment-modal-actions">
+
+                <button
+                    type="button"
+                    id="bankModalCancel"
+                    class="payment-modal-cancel"
+                >
+                    Quay lại
+                </button>
+
+                <button
+                    type="button"
+                    id="bankModalConfirm"
+                    class="payment-modal-confirm"
+                >
+                    Xác nhận đã chuyển
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="payment-footer">
+        © 2026 One Circle. All rights reserved.
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // ==========================================
+        // 1. LAY DON TU TRANG DAT SAN
+        // ==========================================
+
+        let booking = null;
+
+        try {
+            const stored = sessionStorage.getItem(
+                "onecircle_pending_booking"
+            );
+
+            booking = stored ? JSON.parse(stored) : null;
+
+        } catch (error) {
+            booking = null;
+        }
+
+        const paymentEmpty =
+            document.getElementById("paymentEmpty");
+
+        const paymentContent =
+            document.getElementById("paymentContent");
+
+        const paymentError =
+            document.getElementById("paymentError");
+
+        const confirmButton =
+            document.getElementById("confirmPayment");
+
+        // ==========================================
+        // 2. HAM HO TRO
+        // ==========================================
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat("vi-VN")
+                .format(amount) + "đ";
+        }
+
+        function formatDate(dateString) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString || "")) {
+                return "---";
+            }
+
+            return dateString.split("-").reverse().join("/");
+        }
+
+        function getLocalDateString(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        function isValidBooking(data) {
+
+            if (!data || typeof data !== "object") {
+                return false;
+            }
+
+            const startHour = Number(
+                String(data.startTime || "").split(":")[0]
+            );
+
+            const endHour = Number(
+                String(data.endTime || "").split(":")[0]
+            );
+
+            return (
+                typeof data.bookingId === "string" &&
+                Number.isInteger(data.fieldId) &&
+                data.fieldId >= 1 &&
+                data.fieldId <= 9 &&
+                typeof data.fieldName === "string" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(data.date || "") &&
+                data.date >= getLocalDateString(new Date()) &&
+                /^\d{2}:00$/.test(data.startTime || "") &&
+                /^\d{2}:00$/.test(data.endTime || "") &&
+                startHour >= 6 &&
+                endHour <= 23 &&
+                endHour > startHour &&
+                Number.isInteger(data.duration) &&
+                data.duration === endHour - startHour &&
+                Number.isFinite(data.pricePerHour) &&
+                data.pricePerHour > 0 &&
+                Number.isFinite(data.total) &&
+                data.total === data.duration * data.pricePerHour &&
+                typeof data.customerName === "string" &&
+                typeof data.customerPhone === "string" &&
+                typeof data.customerEmail === "string"
+            );
+        }
+
+        // ==========================================
+        // 3. HIEN THI THONG TIN DON
+        // ==========================================
+
+        if (!isValidBooking(booking)) {
+
+            paymentEmpty.hidden = false;
+            paymentContent.hidden = true;
+
+        } else {
+
+            paymentEmpty.hidden = true;
+            paymentContent.hidden = false;
+
+            document.getElementById("summaryBookingId").textContent =
+                booking.bookingId;
+
+            document.getElementById("summaryField").textContent =
+                booking.fieldName;
+
+            document.getElementById("summaryDate").textContent =
+                formatDate(booking.date);
+
+            document.getElementById("summaryTime").textContent =
+                booking.startTime + " - " + booking.endTime;
+
+            document.getElementById("summaryDuration").textContent =
+                booking.duration + " giờ";
+
+            document.getElementById("summaryPrice").textContent =
+                formatMoney(booking.pricePerHour) + " / giờ";
+
+            document.getElementById("summaryTotal").textContent =
+                formatMoney(booking.total);
+
+            document.getElementById("customerName").textContent =
+                booking.customerName;
+
+            document.getElementById("customerPhone").textContent =
+                booking.customerPhone;
+
+            document.getElementById("customerEmail").textContent =
+                booking.customerEmail;
+
+            document.getElementById("customerNote").textContent =
+                booking.note || "Không có";
+
+            document.getElementById("bankTransferContent").textContent =
+                booking.bookingId;
+
+            document.getElementById("bankTransferAmount").textContent =
+                formatMoney(booking.total);
+
+            document.getElementById("backToBooking").href =
+                "datsan.html?san=" + encodeURIComponent(booking.fieldId) +
+                "&mon=" + encodeURIComponent(booking.sport || "");
+        }
+
+        // ==========================================
+        // 4. CHON PHUONG THUC THANH TOAN
+        // ==========================================
+
+        const methodInputs = document.querySelectorAll(
+            'input[name="paymentMethod"]'
+        );
+
+        const cashCard = document.getElementById("cashCard");
+        const bankCard = document.getElementById("bankCard");
+        const bankDetails = document.getElementById("bankDetails");
+
+        const bankSuccessButton =
+            document.getElementById("bankSuccessButton");
+
+        const summaryStatus =
+            document.getElementById("summaryStatus");
+
+        let bankTransferConfirmed = false;
+
+        function updatePaymentMethod() {
+
+            const selected = document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            );
+
+            if (!selected) return;
+
+            const isBank = selected.value === "ChuyenKhoan";
+
+            cashCard.classList.toggle("selected", !isBank);
+            bankCard.classList.toggle("selected", isBank);
+
+            bankDetails.hidden = !isBank;
+
+            bankTransferConfirmed = false;
+
+            bankSuccessButton.textContent =
+                "✓ Tôi đã chuyển khoản thành công";
+
+            bankSuccessButton.classList.remove("confirmed");
+
+            summaryStatus.textContent = "Chưa thanh toán";
+        }
+
+        methodInputs.forEach(function(input) {
+            input.addEventListener("change", updatePaymentMethod);
+        });
+
+        updatePaymentMethod();
+
+        // ==========================================
+        // 5. POPUP XAC NHAN CHUYEN KHOAN
+        // ==========================================
+
+        const bankConfirmModal =
+            document.getElementById("bankConfirmModal");
+
+        const bankModalCancel =
+            document.getElementById("bankModalCancel");
+
+        const bankModalConfirm =
+            document.getElementById("bankModalConfirm");
+
+        const bankModalOverlay =
+            document.getElementById("bankModalOverlay");
+
+        function openBankModal() {
+            bankConfirmModal.hidden = false;
+            bankModalConfirm.focus();
+        }
+
+        function closeBankModal() {
+            bankConfirmModal.hidden = true;
+            bankSuccessButton.focus();
+        }
+
+        bankSuccessButton.addEventListener("click", function() {
+            openBankModal();
+        });
+
+        bankModalCancel.addEventListener("click", closeBankModal);
+        bankModalOverlay.addEventListener("click", closeBankModal);
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && !bankConfirmModal.hidden) {
+                closeBankModal();
+            }
+        });
+
+        bankModalConfirm.addEventListener("click", function() {
+
+            bankTransferConfirmed = true;
+
+            bankSuccessButton.textContent =
+                "✓ Đã thông báo chuyển khoản";
+
+            bankSuccessButton.classList.add("confirmed");
+
+            summaryStatus.textContent =
+                "Chờ xác nhận chuyển khoản";
+
+            paymentError.textContent = "";
+
+            closeBankModal();
+        });
+
+        // ==========================================
+        // 6. DOC DANH SACH DON DEMO
+        // ==========================================
+
+        function readBookings() {
+
+            try {
+
+                const data = JSON.parse(
+                    localStorage.getItem("onecircle_bookings") || "[]"
+                );
+
+                return Array.isArray(data) ? data : [];
+
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function isOverlapping(existing, current) {
+
+            if (existing.fieldId !== current.fieldId) {
+                return false;
+            }
+
+            if (existing.date !== current.date) {
+                return false;
+            }
+
+            if (existing.bookingStatus === "DaHuy") {
+                return false;
+            }
+
+            return (
+                current.startTime < existing.endTime &&
+                current.endTime > existing.startTime
+            );
+        }
+
+        // ==========================================
+        // 7. XAC NHAN DAT SAN
+        // ==========================================
+
+        confirmButton.addEventListener("click", function() {
+
+            paymentError.textContent = "";
+
+            if (!isValidBooking(booking)) {
+                paymentError.textContent =
+                    "Đơn đặt sân không hợp lệ!";
+                return;
+            }
+
+            const checkbox =
+                document.getElementById("confirmCheckbox");
+
+            if (!checkbox.checked) {
+                paymentError.textContent =
+                    "Vui lòng xác nhận thông tin đặt sân!";
+                return;
+            }
+
+            const selectedMethod = document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            );
+
+            if (!selectedMethod) {
+                paymentError.textContent =
+                    "Vui lòng chọn phương thức thanh toán!";
+                return;
+            }
+
+            const method = selectedMethod.value;
+
+            // CHUYEN KHOAN PHAI THONG BAO DA CHUYEN
+            if (method === "ChuyenKhoan" &&
+                !bankTransferConfirmed) {
+
+                paymentError.textContent =
+                    "Vui lòng bấm 'Tôi đã chuyển khoản thành công' " +
+                    "và xác nhận trước khi tiếp tục.";
+
+                return;
+            }
+
+            const now = new Date();
+
+            if (booking.date === getLocalDateString(now)) {
+
+                const startHour = Number(
+                    booking.startTime.split(":")[0]
+                );
+
+                if (startHour <= now.getHours()) {
+                    paymentError.textContent =
+                        "Giờ đặt sân đã qua. Vui lòng chọn lại lịch!";
+                    return;
+                }
+            }
+
+            const existingBookings = readBookings();
+
+            // KHONG CHO LUU TRUNG MA DON
+            if (existingBookings.some(item =>
+                item.bookingId === booking.bookingId
+            )) {
+                paymentError.textContent =
+                    "Đơn này đã được ghi nhận trước đó.";
+                return;
+            }
+
+            // KIEM TRA TRUNG LICH DEMO
+            const duplicate = existingBookings.some(function(item) {
+                return isOverlapping(item, booking);
+            });
+
+            if (duplicate) {
+                paymentError.textContent =
+                    "Khung giờ này đã có đơn đặt trong bản demo. " +
+                    "Vui lòng quay lại chọn giờ khác!";
+                return;
+            }
+
+            // TAO DON HOAN CHINH
+            const completedBooking = {
+                ...booking,
+
+                paymentMethod: method,
+
+                paymentStatus: method === "TienMat"
+                    ? "ChuaThanhToan"
+                    : "ChoXacNhan",
+
+                bookingStatus: method === "TienMat"
+                    ? "ChoXacNhan"
+                    : "ChoXacNhanChuyenKhoan",
+
+                customerReportedTransfer:
+                    method === "ChuyenKhoan",
+
+                createdAt: new Date().toISOString()
+            };
+
+            existingBookings.push(completedBooking);
+
+            try {
+
+                localStorage.setItem(
+                    "onecircle_bookings",
+                    JSON.stringify(existingBookings)
+                );
+
+                sessionStorage.setItem(
+                    "onecircle_last_booking",
+                    JSON.stringify(completedBooking)
+                );
+
+                sessionStorage.removeItem(
+                    "onecircle_pending_booking"
+                );
+
+                window.location.href = "ketquathanhtoan.html";
+
+            } catch (error) {
+
+                paymentError.textContent =
+                    "Không thể lưu đơn demo. Vui lòng thử lại!";
+            }
+        });
+
+    </script>
+
+</body>
+</html>

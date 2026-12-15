@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Đăng ký | One Circle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+
+    <div class="register-container">
+
+        <!-- BANNER BÊN TRÁI -->
+        <div class="register-banner">
+
+            <a href="trangchu.html" class="register-logo">
+                <span>●</span> ONE CIRCLE
+            </a>
+
+            <div class="register-banner-content">
+
+                <span class="register-tag">
+                    ONE CIRCLE SPORTS
+                </span>
+
+                <h1>
+                    Bắt đầu hành trình.<br>
+                    <em>Chinh phục đam mê.</em>
+                </h1>
+
+                <p>
+                    Tạo tài khoản One Circle để dễ dàng
+                    tìm kiếm sân thể thao, đặt lịch chơi
+                    và kết nối cùng bạn bè.
+                </p>
+
+            </div>
+
+            <div class="register-banner-bottom">
+                ⚡ Đặt sân nhanh &nbsp;&nbsp;
+                ✓ Dễ dàng &nbsp;&nbsp;
+                ★ Kết nối thể thao
+            </div>
+
+        </div>
+
+        <!-- FORM BÊN PHẢI -->
+        <div class="register-form-area">
+
+            <div class="register-form-wrapper">
+
+                <a href="trangchu.html" class="register-back">
+                    ← Quay về trang chủ
+                </a>
+
+                <div class="register-heading">
+
+                    <span>THAM GIA ONE CIRCLE</span>
+
+                    <h2>Tạo tài khoản</h2>
+
+                    <p>
+                        Điền thông tin bên dưới để đăng ký.
+                    </p>
+
+                </div>
+
+                <form id="registerForm">
+
+                    <!-- HỌ VÀ TÊN -->
+                    <div class="register-input-group">
+
+                        <label for="fullName">
+                            Họ và tên
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Nhập họ và tên"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- SỐ ĐIỆN THOẠI -->
+                    <div class="register-input-group">
+
+                        <label for="phone">
+                            Số điện thoại
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Nhập số điện thoại"
+                            autocomplete="tel"
+                            maxlength="10"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="register-input-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Nhập địa chỉ email"
+                            autocomplete="email"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- MẬT KHẨU -->
+                    <div class="register-input-group">
+
+                        <label for="password">
+                            Mật khẩu
+                        </label>
+
+                        <div class="register-password-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Nhập mật khẩu"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword">
+                                Hiện
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- XÁC NHẬN MẬT KHẨU -->
+                    <div class="register-input-group">
+
+                        <label for="confirmPassword">
+                            Xác nhận mật khẩu
+                        </label>
+
+                        <div class="register-password-box">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Nhập lại mật khẩu"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="toggleConfirmPassword">
+                                Hiện
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ĐIỀU KHOẢN -->
+                    <div class="register-terms">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="agreeTerms"
+                                required
+                            >
+
+                            <span>
+                                Tôi đồng ý với
+                                <a href="dieukhoan.html">
+                                    Điều khoản sử dụng
+                                </a>
+                                của One Circle.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- THÔNG BÁO -->
+                    <p
+                        id="registerMessage"
+                        class="register-message"
+                        role="alert">
+                    </p>
+
+                    <!-- NÚT ĐĂNG KÝ -->
+                    <button
+                        type="submit"
+                        id="registerButton"
+                        class="register-submit">
+                        Tạo tài khoản →
+                    </button>
+
+                </form>
+
+                <div class="register-divider">
+                    <span>HOẶC</span>
+                </div>
+
+                <p class="register-login-text">
+
+                    Đã có tài khoản?
+
+                    <a href="dangnhap.html">
+                        Đăng nhập ngay
+                    </a>
+
+                </p>
+
+                <p class="register-copyright">
+                    © 2026 One Circle. Chơi hết mình.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- KẾT NỐI BACKEND -->
+    <script src="api.js"></script>
+
+    <script>
+
+        // =====================================
+        // 1. HIỆN / ẨN MẬT KHẨU
+        // =====================================
+
+        function setupPasswordToggle(inputId, buttonId) {
+
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+
+            button.addEventListener("click", function () {
+
+                const hidden = input.type === "password";
+
+                input.type = hidden ? "text" : "password";
+
+                button.textContent = hidden ? "Ẩn" : "Hiện";
+
+            });
+
+        }
+
+        setupPasswordToggle(
+            "password",
+            "togglePassword"
+        );
+
+        setupPasswordToggle(
+            "confirmPassword",
+            "toggleConfirmPassword"
+        );
+
+
+        // =====================================
+        // 2. KHAI BÁO FORM
+        // =====================================
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+        const registerMessage =
+            document.getElementById("registerMessage");
+
+        const registerButton =
+            document.getElementById("registerButton");
+
+
+        // =====================================
+        // 3. HIỂN THỊ THÔNG BÁO
+        // =====================================
+
+        function showError(message) {
+
+            registerMessage.style.color = "#ef4444";
+            registerMessage.textContent = message;
+
+        }
+
+        function showSuccess(message) {
+
+            registerMessage.style.color = "#15803d";
+            registerMessage.textContent = message;
+
+        }
+
+
+        // =====================================
+        // 4. ĐĂNG KÝ TÀI KHOẢN THẬT
+        // =====================================
+
+        registerForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const fullName =
+                    document.getElementById("fullName")
+                        .value.trim();
+
+                const phone =
+                    document.getElementById("phone")
+                        .value.trim();
+
+                const email =
+                    document.getElementById("email")
+                        .value.trim().toLowerCase();
+
+                const password =
+                    document.getElementById("password")
+                        .value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword")
+                        .value;
+
+                const agreeTerms =
+                    document.getElementById("agreeTerms")
+                        .checked;
+
+                registerMessage.textContent = "";
+
+
+                // KIỂM TRA HỌ TÊN
+                if (fullName.length < 2) {
+
+                    showError(
+                        "Họ tên phải có ít nhất 2 ký tự!"
+                    );
+
+                    return;
+
+                }
+
+
+                // KIỂM TRA SỐ ĐIỆN THOẠI
+                const phoneRegex = /^0\d{9}$/;
+
+                if (!phoneRegex.test(phone)) {
+
+                    showError(
+                        "Số điện thoại phải có 10 chữ số và bắt đầu bằng 0!"
+                    );
+
+                    return;
+
+                }
+
+
+                // KIỂM TRA EMAIL
+                const emailRegex =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailRegex.test(email)) {
+
+                    showError(
+                        "Địa chỉ email không hợp lệ!"
+                    );
+
+                    return;
+
+                }
+
+
+                // KIỂM TRA MẬT KHẨU
+                if (password.length < 8) {
+
+                    showError(
+                        "Mật khẩu phải có ít nhất 8 ký tự!"
+                    );
+
+                    return;
+
+                }
+
+                if (new TextEncoder().encode(password).length > 72) {
+
+                    showError("Mật khẩu quá dài!");
+
+                    return;
+
+                }
+
+
+                // XÁC NHẬN MẬT KHẨU
+                if (password !== confirmPassword) {
+
+                    showError(
+                        "Xác nhận mật khẩu không khớp!"
+                    );
+
+                    return;
+
+                }
+
+
+                // KIỂM TRA ĐIỀU KHOẢN
+                if (!agreeTerms) {
+
+                    showError(
+                        "Vui lòng đồng ý với điều khoản sử dụng!"
+                    );
+
+                    return;
+
+                }
+
+
+                // KHÓA NÚT KHI ĐANG XỬ LÝ
+                registerButton.disabled = true;
+
+                registerButton.textContent =
+                    "Đang tạo tài khoản...";
+
+                let success = false;
+
+                try {
+
+                    // GỬI DỮ LIỆU ĐẾN BACKEND
+                    await api("/register", "POST", {
+
+                        fullName: fullName,
+                        phone: phone,
+                        email: email,
+                        password: password
+
+                    });
+
+                    success = true;
+
+                    showSuccess(
+                        "Đăng ký thành công! Đang chuyển đến trang đăng nhập..."
+                    );
+
+                    registerForm.reset();
+
+                    setTimeout(function () {
+
+                        window.location.replace(
+                            "dangnhap.html"
+                        );
+
+                    }, 1500);
+
+                } catch (error) {
+
+                    console.error("Lỗi đăng ký:", error);
+
+                    showError(
+                        error.message ||
+                        "Đăng ký thất bại. Vui lòng thử lại!"
+                    );
+
+                } finally {
+
+                    if (!success) {
+
+                        registerButton.disabled = false;
+
+                        registerButton.textContent =
+                            "Tạo tài khoản →";
+
+                    }
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

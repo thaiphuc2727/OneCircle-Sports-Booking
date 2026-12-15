@@ -1,0 +1,896 @@
+
+<!doctype html>
+<html lang="vi">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width,initial-scale=1">
+
+  <title>One Circle | Đặt sân Cam Ranh</title>
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="topbar container">
+
+    <a class="logo" href="trangchu.html">
+      <i></i>ONE CIRCLE
+    </a>
+
+    <nav>
+
+      <a class="active" href="trangchu.html">
+        Trang chủ
+      </a>
+
+      <a href="danhsachsan.html">
+        Sân
+      </a>
+
+      <a href="banggia.html">
+        Bảng giá
+      </a>
+
+      <a href="lienhe.html">
+        Liên hệ
+      </a>
+
+    </nav>
+
+    <!-- MENU TAI KHOAN -->
+
+    <div id="accountMenu">
+
+      <a class="login" href="dangnhap.html">
+        Đăng nhập
+      </a>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+      <div class="container hero-grid">
+
+        <div>
+
+          <p class="eyebrow">
+            THỂ THAO • KẾT NỐI • BỨT PHÁ
+          </p>
+
+          <h1>
+            Đặt sân dễ dàng.<br>
+            <em>Chơi hết mình.</em>
+          </h1>
+
+          <p class="intro">
+
+            Hệ thống sân thể thao hiện đại tại TP. Cam Ranh
+            — sẵn sàng cho mọi cuộc hẹn đầy năng lượng.
+
+          </p>
+
+          <!-- TIM KIEM SAN -->
+
+          <form class="search-box"
+                id="searchForm"
+                action="danhsachsan.html"
+                method="get">
+
+            <label>
+
+              Môn thể thao
+
+              <select name="mon" id="monTheThao">
+
+                <option value="">
+                  Tất cả môn thể thao
+                </option>
+
+              </select>
+
+            </label>
+
+            <label>
+
+              Khu vực
+
+              <select name="khuvuc">
+
+                <option value="camranh">
+                  TP. Cam Ranh
+                </option>
+
+              </select>
+
+            </label>
+
+            <label>
+
+              Ngày chơi
+
+              <input type="date"
+                     name="ngay"
+                     id="ngayChoi"
+                     required>
+
+            </label>
+
+            <button type="submit">
+              Tìm sân
+            </button>
+
+          </form>
+
+          <div class="benefits">
+
+            ⚡ Đặt sân nhanh　
+            ▣ Kiểm tra lịch trống　
+            ✓ Thanh toán tiện lợi
+
+          </div>
+
+        </div>
+
+        <div class="hero-shot">
+
+          <p>⌖ TP. Cam Ranh, Khánh Hòa</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= MON THE THAO ================= -->
+
+    <section id="mon" class="container section">
+
+      <p class="eyebrow dark">
+        ONE CIRCLE SPORTS
+      </p>
+
+      <div class="section-title">
+
+        <h2>Chọn môn thể thao yêu thích</h2>
+
+        <a href="danhsachsan.html">
+          Xem tất cả →
+        </a>
+
+      </div>
+
+      <!-- DU LIEU TU DATABASE -->
+
+      <div class="sport-grid" id="sportGrid">
+
+        <p>Đang tải danh sách môn thể thao...</p>
+
+      </div>
+
+    </section>
+
+    <!-- ================= DANH SACH SAN ================= -->
+
+    <section id="san" class="container section">
+
+      <p class="eyebrow dark">
+        KHÁM PHÁ SÂN THỂ THAO
+      </p>
+
+      <div class="section-title">
+
+        <h2>Đặt sân tại One Circle</h2>
+
+        <a href="banggia.html">
+          Bảng giá →
+        </a>
+
+      </div>
+
+      <!-- DU LIEU TU DATABASE -->
+
+      <div class="venue-grid" id="venueGrid">
+
+        <p>Đang tải danh sách sân...</p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer id="footer">
+
+    <div class="footer-logo">
+
+      <i></i>ONE CIRCLE
+
+    </div>
+
+    <p>
+      Phường Cam Linh, TP. Cam Ranh, Khánh Hòa
+    </p>
+
+    <a href="lienhe.html">
+      Liên hệ với chúng tôi
+    </a>
+
+    <small>
+      © 2026 One Circle. Chơi hết mình.
+    </small>
+
+  </footer>
+
+  <!-- ================= KET NOI BACKEND ================= -->
+
+  <script src="api.js"></script>
+
+  <script src="auth.js"></script>
+
+  <script src="nav.js"></script>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    // ==========================================
+    // 1. KHAI BAO CAC THANH PHAN
+    // ==========================================
+
+    const sportGrid =
+      document.getElementById("sportGrid");
+
+    const venueGrid =
+      document.getElementById("venueGrid");
+
+    const monTheThao =
+      document.getElementById("monTheThao");
+
+    const ngayChoi =
+      document.getElementById("ngayChoi");
+
+    const searchForm =
+      document.getElementById("searchForm");
+
+    // ==========================================
+    // 2. CAU HINH GIAO DIEN MON THE THAO
+    // ==========================================
+
+    const sportConfig = {
+
+      caulong: {
+
+        icon: "🏸",
+
+        className: "badminton",
+
+        description:
+          "Sân trong nhà thoáng mát, tiêu chuẩn thi đấu.",
+
+        image:
+          "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=85"
+
+      },
+
+      bongro: {
+
+        icon: "🏀",
+
+        className: "basket",
+
+        description:
+          "Không gian năng động cho những trận đấu bùng nổ.",
+
+        image:
+          "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85"
+
+      },
+
+      dabanh: {
+
+        icon: "⚽",
+
+        className: "football",
+
+        description:
+          "Sân cỏ nhân tạo sáng đèn, sẵn sàng mỗi tối.",
+
+        image:
+          "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=900&q=85"
+
+      }
+
+    };
+
+    const defaultSport = {
+
+      icon: "🏆",
+
+      className: "football",
+
+      description:
+        "Trải nghiệm thể thao cùng One Circle.",
+
+      image:
+        "https://images.unsplash.com/photo-1553778263-73a83bab9b0c?auto=format&fit=crop&w=900&q=85"
+
+    };
+
+    function getSportConfig(code) {
+
+      return Object.hasOwn(sportConfig, code)
+        ? sportConfig[code]
+        : defaultSport;
+
+    }
+
+    // ==========================================
+    // 3. DINH DANG TIEN
+    // ==========================================
+
+    function formatMoney(value) {
+
+      return Number(value || 0)
+        .toLocaleString("vi-VN") + "đ";
+
+    }
+
+    // ==========================================
+    // 4. LAY NGAY HIEN TAI VIET NAM
+    // ==========================================
+
+    function getToday() {
+
+      const parts = new Intl.DateTimeFormat(
+        "en-GB",
+        {
+
+          timeZone: "Asia/Ho_Chi_Minh",
+
+          year: "numeric",
+
+          month: "2-digit",
+
+          day: "2-digit"
+
+        }
+      ).formatToParts(new Date());
+
+      const values = {};
+
+      parts.forEach(part => {
+
+        values[part.type] = part.value;
+
+      });
+
+      return `${values.year}-${values.month}-${values.day}`;
+
+    }
+
+    ngayChoi.min = getToday();
+
+    ngayChoi.value = getToday();
+
+    // ==========================================
+    // 5. KIEM TRA NGAY TIM SAN
+    // ==========================================
+
+    searchForm.addEventListener(
+      "submit",
+      function (event) {
+
+        if (
+          !ngayChoi.value ||
+          ngayChoi.value < getToday()
+        ) {
+
+          event.preventDefault();
+
+          alert(
+            "Vui lòng chọn ngày chơi hợp lệ!"
+          );
+
+          ngayChoi.min = getToday();
+
+          ngayChoi.value = getToday();
+
+        }
+
+      }
+    );
+
+    // ==========================================
+    // 6. CHUYEN TRANG DAT SAN
+    // ==========================================
+
+    async function datSan(mon, fieldId = null) {
+
+      const params = new URLSearchParams();
+
+      if (mon) {
+
+        params.set("mon", mon);
+
+      }
+
+      if (fieldId) {
+
+        params.set("fieldId", fieldId);
+
+      }
+
+      if (ngayChoi.value) {
+
+        params.set("ngay", ngayChoi.value);
+
+      }
+
+      try {
+
+        const result = await api("/me");
+
+        const user = result?.user || result;
+
+        // CHUA DANG NHAP
+
+        if (!user || !user.id) {
+
+          alert(
+            "Vui lòng đăng nhập trước khi đặt sân!"
+          );
+
+          window.location.href =
+            "dangnhap.html";
+
+          return;
+
+        }
+
+        // CHI KHACH HANG DUOC DAT SAN
+
+        if (user.role !== "customer") {
+
+          alert(
+            "Chức năng đặt sân chỉ dành cho khách hàng."
+          );
+
+          return;
+
+        }
+
+        // CHUYEN DEN TRANG DAT SAN
+
+        window.location.href =
+          "datsan.html?" + params.toString();
+
+      } catch (error) {
+
+        console.error(error);
+
+        alert(
+          "Không thể kết nối hệ thống. " +
+          "Vui lòng thử lại!"
+        );
+
+      }
+
+    }
+
+    // ==========================================
+    // 7. HIEN THI THONG BAO
+    // ==========================================
+
+    function showMessage(
+      container,
+      message,
+      retry = null
+    ) {
+
+      container.replaceChildren();
+
+      const paragraph =
+        document.createElement("p");
+
+      paragraph.textContent = message;
+
+      container.appendChild(paragraph);
+
+      if (retry) {
+
+        const button =
+          document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent = "Thử lại";
+
+        button.addEventListener(
+          "click",
+          retry
+        );
+
+        container.appendChild(button);
+
+      }
+
+    }
+
+    // ==========================================
+    // 8. TAI DANH SACH MON THE THAO
+    // ==========================================
+
+    async function loadSports() {
+
+      showMessage(
+        sportGrid,
+        "Đang tải danh sách môn thể thao..."
+      );
+
+      try {
+
+        const sports = await api("/sports");
+
+        if (!Array.isArray(sports)) {
+
+          throw new Error(
+            "Dữ liệu môn thể thao không hợp lệ"
+          );
+
+        }
+
+        sportGrid.replaceChildren();
+
+        monTheThao.replaceChildren();
+
+        const defaultOption =
+          document.createElement("option");
+
+        defaultOption.value = "";
+
+        defaultOption.textContent =
+          "Tất cả môn thể thao";
+
+        monTheThao.appendChild(defaultOption);
+
+        if (!sports.length) {
+
+          showMessage(
+            sportGrid,
+            "Hiện chưa có môn thể thao nào."
+          );
+
+          return;
+
+        }
+
+        sports.forEach(sport => {
+
+          const config =
+            getSportConfig(sport.code);
+
+          // THEM VAO O TIM KIEM
+
+          const option =
+            document.createElement("option");
+
+          option.value = sport.code;
+
+          option.textContent = sport.name;
+
+          monTheThao.appendChild(option);
+
+          // TAO THE MON THE THAO
+
+          const article =
+            document.createElement("article");
+
+          article.className =
+            "sport-card " + config.className;
+
+          const content =
+            document.createElement("div");
+
+          const title =
+            document.createElement("strong");
+
+          title.textContent =
+            config.icon + "　" + sport.name;
+
+          const description =
+            document.createElement("p");
+
+          description.textContent =
+            config.description;
+
+          const button =
+            document.createElement("button");
+
+          button.type = "button";
+
+          button.textContent = "Đặt sân →";
+
+          button.addEventListener(
+            "click",
+            () => datSan(sport.code)
+          );
+
+          content.appendChild(title);
+
+          content.appendChild(description);
+
+          content.appendChild(button);
+
+          article.appendChild(content);
+
+          sportGrid.appendChild(article);
+
+        });
+
+      } catch (error) {
+
+        console.error(
+          "Lỗi tải môn thể thao:",
+          error
+        );
+
+        showMessage(
+
+          sportGrid,
+
+          "Không thể tải môn thể thao.",
+
+          loadSports
+
+        );
+
+      }
+
+    }
+
+    // ==========================================
+    // 9. TAO THE SAN THE THAO
+    // ==========================================
+
+    function createVenue(field) {
+
+      const config =
+        getSportConfig(field.sport);
+
+      const article =
+        document.createElement("article");
+
+      article.className = "venue";
+
+      // HINH ANH SAN
+
+      const image =
+        document.createElement("img");
+
+      image.src =
+        field.image || config.image;
+
+      image.alt = field.name;
+
+      image.loading = "lazy";
+
+      image.addEventListener(
+        "error",
+        function () {
+
+          image.src = config.image;
+
+        },
+        { once: true }
+      );
+
+      // TEN SAN
+
+      const title =
+        document.createElement("h3");
+
+      title.textContent = field.name;
+
+      // DIA CHI
+
+      const location =
+        document.createElement("p");
+
+      location.textContent =
+        "⌖ " +
+        (
+          field.location ||
+          "TP. Cam Ranh, Khánh Hòa"
+        );
+
+      // GIA SAN
+
+      const price =
+        document.createElement("b");
+
+      price.textContent =
+        formatMoney(field.price) + "/giờ";
+
+      // NUT DAT SAN
+
+      const button =
+        document.createElement("button");
+
+      button.type = "button";
+
+      button.textContent = "Đặt sân";
+
+      button.addEventListener(
+        "click",
+        function () {
+
+          datSan(
+            field.sport,
+            field.id
+          );
+
+        }
+      );
+
+      article.appendChild(image);
+
+      article.appendChild(title);
+
+      article.appendChild(location);
+
+      article.appendChild(price);
+
+      article.appendChild(button);
+
+      return article;
+
+    }
+
+    // ==========================================
+    // 10. TAI DANH SACH SAN TU DATABASE
+    // ==========================================
+
+    async function loadFields() {
+
+      showMessage(
+        venueGrid,
+        "Đang tải danh sách sân..."
+      );
+
+      try {
+
+        const fields = await api("/fields");
+
+        if (!Array.isArray(fields)) {
+
+          throw new Error(
+            "Dữ liệu sân không hợp lệ"
+          );
+
+        }
+
+        venueGrid.replaceChildren();
+
+        const activeFields = fields.filter(
+          field =>
+            field.active !== false &&
+            field.active !== 0
+        );
+
+        if (!activeFields.length) {
+
+          showMessage(
+            venueGrid,
+            "Hiện chưa có sân thể thao đang hoạt động."
+          );
+
+          return;
+
+        }
+
+        // HIEN THI TOI DA 6 SAN TREN TRANG CHU
+
+        const featuredFields =
+          activeFields.slice(0, 6);
+
+        featuredFields.forEach(field => {
+
+          venueGrid.appendChild(
+            createVenue(field)
+          );
+
+        });
+
+        // XEM TOAN BO SAN
+
+        if (activeFields.length > 6) {
+
+          const link =
+            document.createElement("a");
+
+          link.href =
+            "danhsachsan.html";
+
+          link.className = "login";
+
+          link.textContent =
+            "Xem tất cả " +
+            activeFields.length +
+            " sân →";
+
+          venueGrid.appendChild(link);
+
+        }
+
+      } catch (error) {
+
+        console.error(
+          "Lỗi tải danh sách sân:",
+          error
+        );
+
+        showMessage(
+
+          venueGrid,
+
+          "Không thể tải danh sách sân. " +
+          "Vui lòng kiểm tra kết nối hệ thống.",
+
+          loadFields
+
+        );
+
+      }
+
+    }
+
+    // ==========================================
+    // 11. KHOI TAO TRANG CHU
+    // ==========================================
+
+    async function initHome() {
+
+      await Promise.allSettled([
+
+        loadSports(),
+
+        loadFields()
+
+      ]);
+
+    }
+
+    initHome();
+
+  </script>
+
+</body>
+
+</html>
