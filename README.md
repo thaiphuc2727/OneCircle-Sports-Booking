@@ -1,159 +1,152 @@
-One Circle – Hệ thống đặt sân thể thao trực tuyến
+# One Circle – Hệ thống đặt sân thể thao trực tuyến
 
-Ứng dụng web đặt sân thể thao và quản lý cụm sân tại TP. Cam Ranh, Khánh Hòa. Khách hàng xem sân, kiểm tra lịch trống, đặt sân online và thanh toán tiền cọc 50% qua QR. Nhân viên và quản trị viên duyệt đơn, xác nhận thanh toán, quản lý sân và người dùng.
+## 1. Giới thiệu
 
-Công nghệ
-Thành phần	Công nghệ
-Frontend	HTML5, CSS3, JavaScript (ES6+), Fetch API
-Backend	Node.js, Express 4, express-session, express-rate-limit, bcryptjs, nodemailer, dotenv
-Cơ sở dữ liệu	Microsoft SQL Server, thư viện mssql (connection pool)
-Chức năng chính
+One Circle là website hỗ trợ đặt sân thể thao trực tuyến và quản lý cụm sân tại TP. Cam Ranh, Khánh Hòa.
 
-Khách hàng (customer)
+Website giúp khách hàng xem danh sách sân, kiểm tra lịch trống, đặt sân theo khung giờ và thanh toán tiền cọc 50% qua mã QR. Ngoài ra, nhân viên và quản trị viên có thể quản lý đơn đặt sân, xác nhận thanh toán và quản lý thông tin sân.
 
-Đăng ký, đăng nhập, đăng xuất, đổi mật khẩu, quên/đặt lại mật khẩu qua email
-Xem danh sách sân, lọc theo môn, xem lịch trống theo ngày
-Đặt sân theo khung giờ tròn (ví dụ 18:00–20:00), chọn tiền mặt hoặc chuyển khoản
-Thanh toán cọc 50% bằng mã QR, xem lịch sử đặt sân, hủy đơn chưa nhận tiền
+## 2. Công nghệ sử dụng
 
-Nhân viên (staff)
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+), Fetch API.
+- **Backend:** Node.js, Express 4.
+- **Cơ sở dữ liệu:** Microsoft SQL Server.
+- **Xác thực và bảo mật:** express-session, bcryptjs, express-rate-limit.
+- **Gửi email:** Nodemailer.
+- **Cấu hình môi trường:** dotenv.
+- **Kết nối database:** mssql (Connection Pool).
 
-Xác nhận đơn, xác nhận thanh toán đủ, hủy đơn (kể cả đơn đã nhận tiền)
+## 3. Chức năng chính
 
-Quản trị viên (admin)
+**Khách hàng (Customer)**
 
-Toàn bộ quyền của staff
-Quản lý loại sân (môn thể thao), thêm/sửa/ẩn sân
-Xem danh sách người dùng và phân quyền (customer, staff, admin)
-Cấu trúc thư mục
+- Đăng ký, đăng nhập, đăng xuất và đổi mật khẩu.
+- Quên mật khẩu và đặt lại mật khẩu qua email.
+- Xem danh sách sân, lọc theo môn thể thao.
+- Kiểm tra lịch trống theo ngày.
+- Đặt sân và chọn hình thức thanh toán.
+- Thanh toán tiền cọc 50% qua mã QR.
+- Xem lịch sử và hủy đơn khi đủ điều kiện.
+
+**Nhân viên (Staff)**
+
+- Xem và xử lý đơn đặt sân.
+- Xác nhận đơn và xác nhận thanh toán.
+- Hủy đơn đặt sân.
+
+**Quản trị viên (Admin)**
+
+- Có các quyền của nhân viên.
+- Quản lý môn thể thao và sân.
+- Thêm, sửa và ẩn sân.
+- Xem danh sách người dùng và phân quyền tài khoản.
+
+## 4. Cấu trúc thư mục
+
+```text
 OneCircle/
 ├── backend/
-│   ├── server.js            # Máy chủ Express và toàn bộ API
-│   ├── createAdmin.js       # Tạo tài khoản admin mẫu
-│   ├── createCustomer.js    # Tạo tài khoản customer mẫu
-│   ├── tests/               # Script kiểm thử (đặt trùng giờ, bảo mật)
-│   ├── .env.example         # Mẫu cấu hình
-│   └── package.json
-├── frontend/                # Giao diện web (14 trang HTML + api/auth/nav/manage.js, style.css)
+│   ├── tests/
+│   ├── .env.example
+│   ├── createAdmin.js
+│   ├── createCustomer.js
+│   ├── package.json
+│   └── server.js
+│
 ├── database/
-│   ├── OneCircleDB.sql      # Tạo CSDL và 4 bảng chính
-│   ├── PasswordResets.sql   # Bảng token đặt lại mật khẩu
-│   ├── SeedData.sql         # Tài khoản SQL riêng và dữ liệu mẫu
-│   ├── CheckDatabase.sql    # Kiểm tra ràng buộc dữ liệu
+│   ├── OneCircleDB.sql
+│   ├── PasswordResets.sql
+│   ├── SeedData.sql
+│   ├── CheckDatabase.sql
 │   └── CheckUsers.sql
+│
+├── frontend/
+│   ├── images/
+│   ├── các trang HTML
+│   ├── các file JavaScript
+│   └── style.css
+│
 └── README.md
-Cơ sở dữ liệu
+```
 
-Gồm 5 bảng: Users, Sports, Fields, Bookings, PasswordResets.
+- `backend`: Xử lý API, đăng nhập, đặt sân và kết nối cơ sở dữ liệu.
+- `frontend`: Chứa giao diện website và các chức năng phía người dùng.
+- `database`: Chứa các file SQL để tạo và kiểm tra cơ sở dữ liệu.
 
-Users.role chỉ nhận admin, staff, customer (CHECK); email là UNIQUE
-Fields.sport tham chiếu Sports.code; Bookings tham chiếu Users và Fields
-Bookings có CHECK: endTime > startTime, total >= 0, deposit >= 0
-PasswordResets.tokenHash UNIQUE, tự xóa khi xóa người dùng (ON DELETE CASCADE)
-Cài đặt và chạy
+## 5. Cơ sở dữ liệu
 
-Yêu cầu: Node.js 18 trở lên, Microsoft SQL Server (bật TCP/IP, cổng 1433).
+Dự án sử dụng Microsoft SQL Server với 5 bảng chính:
 
-1. Cơ sở dữ liệu
+- `Users`: Lưu thông tin tài khoản và vai trò người dùng.
+- `Sports`: Lưu danh sách môn thể thao.
+- `Fields`: Lưu thông tin sân.
+- `Bookings`: Lưu thông tin đặt sân và thanh toán.
+- `PasswordResets`: Lưu thông tin đặt lại mật khẩu.
 
-Mở SQL Server Management Studio, đăng nhập bằng sa và chạy lần lượt:
+Cơ sở dữ liệu có các ràng buộc về email, vai trò tài khoản, thời gian đặt sân và liên kết giữa các bảng để hạn chế dữ liệu không hợp lệ.
 
-database/OneCircleDB.sql
-database/PasswordResets.sql
-database/SeedData.sql (tạo login onecircle_app, 3 môn và 9 sân mẫu)
+## 6. Cài đặt và chạy chương trình
 
-Trước khi chạy SeedData.sql, đổi mật khẩu ChangeMe@12345 thành mật khẩu của bạn.
+### Yêu cầu
 
-2. Cấu hình
-bash
+- Node.js 18 trở lên.
+- Microsoft SQL Server.
+- SQL Server Management Studio (SSMS).
+
+### Bước 1: Tạo cơ sở dữ liệu
+
+Mở SSMS và chạy lần lượt các file:
+
+1. `database/OneCircleDB.sql`
+2. `database/PasswordResets.sql`
+3. `database/SeedData.sql`
+
+Trước khi chạy `SeedData.sql`, hãy thay mật khẩu mẫu bằng mật khẩu riêng.
+
+### Bước 2: Cấu hình Backend
+
+Mở Terminal tại thư mục dự án:
+
+```bash
 cd backend
-cp .env.example .env
+```
 
-Mở .env và điền:
+Tạo file `.env` từ file mẫu:
 
-Biến	Ý nghĩa
-PORT, APP_URL	Cổng và địa chỉ website (mặc định 3000, http://localhost:3000)
-DB_SERVER, DB_PORT, DB_DATABASE, DB_USER, DB_PASSWORD	Kết nối SQL Server (dùng onecircle_app)
-SESSION_SECRET	Chuỗi ngẫu nhiên dài. Tạo bằng node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
-MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_PASS, MAIL_FROM	SMTP gửi email khôi phục mật khẩu (Gmail dùng App Password)
-3. Khởi động
-bash
+```bash
+Copy-Item .env.example .env
+```
+
+Mở `.env` và điền thông tin kết nối SQL Server, cấu hình session và SMTP gửi email.
+
+### Bước 3: Cài đặt và khởi động
+
+```bash
 npm install
 node createAdmin.js
 node createCustomer.js
 npm start
+```
 
-Mở trình duyệt: http://localhost:3000. Trang quản trị: http://localhost:3000/admin.html.
+Sau khi server khởi động, truy cập:
 
-Tài khoản demo
-Vai trò	Email	Mật khẩu
-Admin	do createAdmin.js tạo (xem trong file)	xem trong file
-Customer	customer@onecircle.vn	Customer@123
+- Website: http://localhost:3000
+- Trang quản trị: http://localhost:3000/admin.html
 
-Đổi mật khẩu các tài khoản này trước khi triển khai thật.
+## 7. Tài khoản dùng thử
 
-Luồng đặt sân
-Khách đặt sân
- ├─ Tiền mặt:     ChoXacNhan ───────────────┐
- └─ Chuyển khoản: ChoXacNhanChuyenKhoan ────┤  staff/admin xác nhận
-                  (cọc 50%)                 ▼
-                                        DaXacNhan ── xác nhận thanh toán đủ ──► DaThanhToan
- Hủy đơn ──► DaHuy
-Trạng thái thanh toán	Ý nghĩa
-ChuaThanhToan	Đặt tiền mặt, chưa thu
-ChoXacNhan	Chuyển khoản, chờ nhân viên đối chiếu tiền cọc
-DaDatCoc	Đã nhận cọc 50%
-DaThanhToan	Đã thanh toán đủ
+**Admin**
+- Tài khoản được tạo bằng `createAdmin.js`.
+- Thông tin đăng nhập xem trong file tương ứng.
 
-Quy tắc hủy đơn: khách chỉ hủy được đơn của mình khi chưa nhận tiền; đơn đã nhận cọc hoặc đã thanh toán phải do staff/admin hủy.
+**Customer**
+- Email: `customer@onecircle.vn`
+- Mật khẩu: `Customer@123`
 
-API
+Đây là tài khoản mẫu dùng để kiểm tra các chức năng của hệ thống. Nên thay đổi mật khẩu trước khi triển khai thực tế.
 
-Tất cả endpoint có tiền tố /api.
+## 8. Thông tin dự án
 
-Nhóm	Phương thức và đường dẫn	Quyền
-Tài khoản	POST /register, POST /login, POST /logout, GET /me	Công khai
-Mật khẩu	POST /forgot-password, POST /reset-password	Công khai
-Hồ sơ	GET /profile, PUT /profile, POST /password	Đã đăng nhập
-Loại sân	GET /sports	Công khai
-	POST /sports, PUT /sports/:code, DELETE /sports/:code	Admin
-Sân	GET /fields, GET /availability?fieldId=&date=	Công khai
-	GET /admin/fields, POST /fields, PUT /fields/:id, DELETE /fields/:id	Admin
-Đặt sân	POST /bookings	Customer
-	GET /bookings	Đã đăng nhập (customer thấy đơn của mình)
-	POST /bookings/:id/cancel	Customer (đơn của mình), staff, admin
-	POST /bookings/:id/confirm, POST /bookings/:id/paid	Staff, admin
-Người dùng	GET /users, POST /users/role	Admin
-Hệ thống	GET /health	Công khai
-
-Lỗi trả về dạng JSON { "error": "..." } kèm mã HTTP: 400 dữ liệu sai, 401 chưa đăng nhập, 403 không đủ quyền, 404 không tìm thấy, 409 xung đột (đặt trùng giờ, đổi trạng thái), 429 vượt giới hạn tần suất.
-
-Bảo mật
-Mật khẩu băm bcryptjs (salt 12); phiên đăng nhập bằng cookie httpOnly, sameSite=lax, tạo lại phiên khi đăng nhập
-Truy vấn SQL dùng tham số hóa (chống SQL Injection)
-Phân quyền theo vai trò ở mọi API quản trị
-Giới hạn tần suất (15 phút): đăng nhập 20 lần, đăng ký 10 lần, quên/đặt lại mật khẩu 5 lần
-Token đặt lại mật khẩu: 32 byte ngẫu nhiên, lưu dạng SHA-256, hiệu lực 15 phút, dùng một lần
-Tiền thuê và tiền cọc luôn do server tính (cọc = Math.ceil(tổng × 50%)), bỏ qua giá trị client gửi lên
-Chống đặt trùng giờ
-
-Khi đặt sân, server mở transaction mức cô lập SERIALIZABLE, khóa bản ghi sân và các đơn cùng ngày bằng UPDLOCK, HOLDLOCK, rồi kiểm tra chồng lấn thời gian (startTime < endMoi AND endTime > startMoi, bỏ qua đơn DaHuy). Khi nhiều người đặt cùng một khung giờ cùng lúc, chỉ một yêu cầu thành công, các yêu cầu còn lại nhận mã 409.
-
-Kiểm thử
-
-Chạy server (npm start), mở terminal khác tại thư mục backend/:
-
-bash
-node tests/test_concurrency.js 8        # 8 yêu cầu đặt trùng giờ đồng thời
-node tests/test_security.js             # đăng nhập, SQL Injection, phân quyền, dữ liệu sai, tính tiền
-node tests/test_security.js --ratelimit # thêm kiểm thử giới hạn tần suất (chạy cuối, rồi khởi động lại server)
-
-Script in [PASS] hoặc [FAIL] cho từng kiểm tra. Có thể dùng biến môi trường BASE_URL, TEST_EMAIL, TEST_PASSWORD để đổi địa chỉ server và tài khoản kiểm thử. Mỗi lần chạy test_concurrency.js dùng khoảng 8 lượt đăng nhập, trong khi giới hạn đăng nhập là 20 lượt mỗi 15 phút.
-
-Lưu ý khi triển khai
-Không đưa file .env lên GitHub (đã có trong .gitignore)
-Đặt NODE_ENV=production để bật cookie secure khi chạy qua HTTPS
-Dùng mật khẩu riêng, mạnh cho tài khoản SQL onecircle_app và SESSION_SECRET
-Tác giả
-
-Đồ án năm 2 – Sinh viên thực hiện: 
+- **Tên dự án:** One Circle – Hệ thống đặt sân thể thao trực tuyến.
+- **Mục đích:** Xây dựng website đặt sân trực tuyến và quản lý hoạt động của cụm sân thể thao.
+- **Tác giả:** Đồ án năm 2 – Sinh viên thực hiện: [Nguyễn Thái Phúc-2474801030045], [Đặng Nguyễn Đăng Khoa-2474801030031] .
